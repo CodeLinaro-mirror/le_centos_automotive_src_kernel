@@ -370,7 +370,14 @@ static const struct dma_heap_ops cma_heap_ops = {
 	.allocate = cma_heap_allocate,
 };
 
-static int __init __add_cma_heap(struct cma *cma, const char *name)
+/**
+ * cma_heap_add - adds a CMA heap to dmabuf heaps
+ * @cma:       pointer to the CMA pool to register the heap for
+ * @name:      CMA heap name used for debugging
+ *
+ * Returns 0 on success. Else, returns errno.
+ */
+int cma_heap_add(struct cma *cma, const char *name)
 {
 	struct dma_heap_export_info exp_info;
 	struct cma_heap *cma_heap;
@@ -394,6 +401,7 @@ static int __init __add_cma_heap(struct cma *cma, const char *name)
 
 	return 0;
 }
+EXPORT_SYMBOL_NS_GPL(cma_heap_add, "DMA_BUF_HEAP");
 
 static int __init add_default_cma_heap(void)
 {
@@ -404,7 +412,7 @@ static int __init add_default_cma_heap(void)
 	if (!default_cma)
 		return 0;
 
-	ret = __add_cma_heap(default_cma, DEFAULT_CMA_NAME);
+	ret = cma_heap_add(default_cma, DEFAULT_CMA_NAME);
 	if (ret)
 		return ret;
 
@@ -415,7 +423,7 @@ static int __init add_default_cma_heap(void)
 			return 0;
 		}
 
-		ret = __add_cma_heap(default_cma, legacy_cma_name);
+		ret = cma_heap_add(default_cma, legacy_cma_name);
 		if (ret)
 			pr_warn("failed to add legacy heap: %pe\n",
 				ERR_PTR(ret));
