@@ -43,7 +43,7 @@ BUMP_RELEASE:=yes
 # package release (NVR).
 # Example NVR with derivative versioning:
 #   kernel-6.12.0-180.partner.1.el10
-DERIVATIVE_STREAM ?= no
+DERIVATIVE_STREAM ?= yes
 
 # DERIVATIVE_TAG is a string included in the release (e.g., ".partner").
 # Ensure that this is set to the shortest value possible or you may exceed the
