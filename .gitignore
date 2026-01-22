@@ -177,8 +177,8 @@ redhat/rhdocs/*
 redhat/rhdocs
 localversion
 .get_maintainer.conf
-kernel-automotive*
-!kernel-automotive.changelog-*
+kernel-ivos*
+!kernel-ivos-qualcomm.changelog-*
 kernel-redhat.spec.template
 filtermods.log
 
