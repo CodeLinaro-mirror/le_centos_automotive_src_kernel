@@ -1,0 +1,13 @@
+* Thu Jan 22 2026 Scott Weaver <scweaver@redhat.com> [6.12.0-189.1.el10iv]
+- selftests/mm: skip hugepage-mremap test if userfaultfd unavailable (Chunyu Hu) [RHEL-112331]
+- selftests/mm: skip thuge-gen test if system is not setup properly (Chunyu Hu) [RHEL-112331]
+- selftests/mm: use generic read_sysfs in thuge-gen test (Chunyu Hu) [RHEL-112331]
+- selftests/mm: extract read_sysfs and write_sysfs into vm_util (Chunyu Hu) [RHEL-112331]
+- selftests/mm: deduplicate default page size test results in thuge-gen (Chunyu Hu) [RHEL-112331]
+- selftests/mm: fix thuge-gen test name uniqueness (Chunyu Hu) [RHEL-112331]
+- selftests/mm: fix child process exit codes in ksm_functional_tests (Chunyu Hu) [RHEL-112331]
+- selftest/mm: fix ksm_funtional_test failures (Chunyu Hu) [RHEL-112331]
+- selftests/mm: add support to test 4PB VA on PPC64 (Chunyu Hu) [RHEL-112331]
+- mm/selftests: fix incorrect pointer being passed to mark_range() (Chunyu Hu) [RHEL-112331]
+Resolves: RHEL-112331
+
