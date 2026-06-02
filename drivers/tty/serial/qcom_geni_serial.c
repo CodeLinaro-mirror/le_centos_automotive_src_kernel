@@ -6,6 +6,7 @@
 
 #include <linux/clk.h>
 #include <linux/console.h>
+#include <linux/dma-mapping.h>
 #include <linux/io.h>
 #include <linux/iopoll.h>
 #include <linux/irq.h>
@@ -874,6 +875,9 @@ static void qcom_geni_serial_handle_rx_dma(struct uart_port *uport, bool drop)
 		dev_warn(uport->dev, "serial engine reports 0 RX bytes in!\n");
 		return;
 	}
+
+	dma_sync_single_for_cpu(uport->dev->parent, port->rx_dma_addr,
+				DMA_RX_BUF_SIZE, DMA_FROM_DEVICE);
 
 	if (!drop)
 		handle_rx_uart(uport, rx_in);
