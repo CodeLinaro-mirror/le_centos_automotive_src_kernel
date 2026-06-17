@@ -2611,7 +2611,7 @@ static struct completion *qcom_scm_get_completion(u32 wq_ctx)
 {
 	struct completion *wq;
 
-	if (WARN_ON_ONCE(wq_ctx >= __scm->wq_cnt))
+	if (wq_ctx >= __scm->wq_cnt)
 		return ERR_PTR(-EINVAL);
 
 	wq = &__scm->waitq_comps[wq_ctx];
