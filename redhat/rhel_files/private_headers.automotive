@@ -3,5 +3,6 @@ drivers/firmware/qcom/qcom_scm.h
 drivers/iommu/arm/arm-smmu/arm-smmu.h
 drivers/pci/controller/pci-host-common.h
 drivers/vfio/vfio.h
+drivers/vhost/vhost.h
 mm/internal.h
 mm/vma.h
