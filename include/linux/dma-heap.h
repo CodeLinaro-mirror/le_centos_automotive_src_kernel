@@ -73,4 +73,6 @@ static inline int cma_heap_add(struct cma *cma, const char *name)
 }
 #endif /* CONFIG_DMABUF_HEAPS_CMA */
 
+extern bool mem_accounting;
+
 #endif /* _DMA_HEAPS_H */
