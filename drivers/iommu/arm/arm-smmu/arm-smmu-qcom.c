@@ -93,7 +93,7 @@ static void *qcom_alloc_pages(void *cookie, size_t size, gfp_t gfp)
 
 	struct arm_smmu_domain *domain = (void *)cookie;
 
-	p = alloc_page(gfp);
+	p = alloc_page(gfp | __GFP_ZERO);
 	if (!p)
 		return NULL;
 
