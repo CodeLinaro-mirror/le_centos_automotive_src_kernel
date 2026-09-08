@@ -3,17 +3,9 @@
  * Copyright (c) 2023-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 
-#define QCOM_SCM_SVC_SMCINVOKE          0x06
-#define QCOM_SCM_SMCINVOKE_INVOKE_LEGACY    0x00
-#define QCOM_SCM_SMCINVOKE_INVOKE       0x02
-#define QCOM_SCM_SMCINVOKE_CB_RSP       0x01
-
-#define QCOM_SCM_SVC_INFO       0x06
-#define QCOM_SCM_INFO_IS_CALL_AVAIL 0x01
+/* Commands for QCOM_SCM_SVC_INFO */
 #define QCOM_SCM_INFO_GET_FEAT_VERSION_CMD  0x03
-/* ID for Secure State*/
-#define QCOM_SCM_GET_SECURE_STATE           0x4
-/* IDs for QCOM_SCM_INFO_BW_PROF_ID */
+#define QCOM_SCM_GET_SECURE_STATE           0x04
 #define QCOM_SCM_INFO_BW_PROF_ID            0x07
 
 /* TOS Services and Function IDs */
@@ -315,39 +307,6 @@ int qcom_scm_request_encrypted_log(phys_addr_t buf,
 }
 EXPORT_SYMBOL_GPL(qcom_scm_request_encrypted_log);
 
-int qcom_scm_invoke_smc(phys_addr_t in_buf, size_t in_buf_size,
-		phys_addr_t out_buf, size_t out_buf_size, int32_t *result,
-		u64 *response_type, unsigned int *data)
-{
-	int ret;
-	struct qcom_scm_desc desc = {
-		.svc = QCOM_SCM_SVC_SMCINVOKE,
-		.cmd = QCOM_SCM_SMCINVOKE_INVOKE,
-		.owner = ARM_SMCCC_OWNER_TRUSTED_OS,
-		.args[0] = in_buf,
-		.args[1] = in_buf_size,
-		.args[2] = out_buf,
-		.args[3] = out_buf_size,
-		.arginfo = QCOM_SCM_ARGS(4, QCOM_SCM_RW, QCOM_SCM_VAL,
-					QCOM_SCM_RW, QCOM_SCM_VAL),
-	};
-	struct qcom_scm_res res;
-
-	ret = qcom_scm_call(__scm->dev, &desc, &res);
-
-	if (result)
-		*result = res.result[1];
-
-	if (response_type)
-		*response_type = res.result[0];
-
-	if (data)
-		*data = res.result[2];
-
-	return ret;
-}
-EXPORT_SYMBOL_GPL(qcom_scm_invoke_smc);
-
 int qcom_scm_invoke_smc_legacy(phys_addr_t in_buf, size_t in_buf_size,
 		phys_addr_t out_buf, size_t out_buf_size, int32_t *result,
 		u64 *response_type, unsigned int *data)
@@ -381,37 +340,6 @@ int qcom_scm_invoke_smc_legacy(phys_addr_t in_buf, size_t in_buf_size,
 	return ret;
 }
 EXPORT_SYMBOL_GPL(qcom_scm_invoke_smc_legacy);
-
-int qcom_scm_invoke_callback_response(phys_addr_t out_buf,
-	size_t out_buf_size, int32_t *result, u64 *response_type,
-	unsigned int *data)
-{
-	int ret;
-	struct qcom_scm_desc desc = {
-		.svc = QCOM_SCM_SVC_SMCINVOKE,
-		.cmd = QCOM_SCM_SMCINVOKE_CB_RSP,
-		.owner = ARM_SMCCC_OWNER_TRUSTED_OS,
-		.args[0] = out_buf,
-		.args[1] = out_buf_size,
-		.arginfo = QCOM_SCM_ARGS(2, QCOM_SCM_RW, QCOM_SCM_VAL),
-	};
-	struct qcom_scm_res res;
-
-	ret = qcom_scm_call(__scm->dev, &desc, &res);
-
-	if (result)
-		*result = res.result[1];
-
-	if (response_type)
-		*response_type = res.result[0];
-
-	if (data)
-		*data = res.result[2];
-
-	return ret;
-
-}
-EXPORT_SYMBOL_GPL(qcom_scm_invoke_callback_response);
 
 /**
  * qcm_scm_sec_wdog_deactivate() - Deactivate secure watchdog
