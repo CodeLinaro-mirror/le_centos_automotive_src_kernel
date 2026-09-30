@@ -870,9 +870,9 @@ static int qcom_ethqos_domain_transition_d0d3(void *priv, bool high)
 	return ret;
 }
 
-static void qcom_ethqos_exit(struct platform_device *pdev, void *prv)
+static void qcom_ethqos_exit(struct device *dev, void *prv)
 {
-	struct net_device *ndev = platform_get_drvdata(pdev);
+	struct net_device *ndev = dev_get_drvdata(dev);
 	struct stmmac_priv *priv = netdev_priv(ndev);
 	struct qcom_ethqos *ethqos = prv;
 
@@ -937,7 +937,7 @@ static int qcom_ethqos_init_phy(struct net_device *ndev)
 	return ret;
 }
 
-static int qcom_ethqos_init(struct platform_device *pdev, void *prv)
+static int qcom_ethqos_init(struct device *dev, void *prv)
 {
 	struct qcom_ethqos *ethqos = prv;
 	struct net_device *ndev = platform_get_drvdata(ethqos->pdev);
