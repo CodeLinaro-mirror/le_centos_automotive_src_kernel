@@ -426,7 +426,7 @@ int make_sockaddr(int family, const char *addr_str, __u16 port,
 		memset(addr, 0, sizeof(*sun));
 		sun->sun_family = family;
 		sun->sun_path[0] = 0;
-		strcpy(sun->sun_path + 1, addr_str);
+		strscpy(sun->sun_path + 1, addr_str, sizeof(sun->sun_path) - 1);
 		if (len)
 			*len = offsetof(struct sockaddr_un, sun_path) + 1 + strlen(addr_str);
 		return 0;
@@ -470,6 +470,19 @@ int make_netns(const char *name)
 	r = asprintf(&cmd, "ip netns add %s", name);
 	if (r < 0) {
 		log_err("Failed to malloc cmd");
+		return -1;
+	}
+
+	r = system(cmd);
+	free(cmd);
+
+	if (r)
+		return r;
+
+	r = asprintf(&cmd, "ip netns exec %s sysctl net.mptcp.enabled=1", name);
+	if (r < 0) {
+		log_err("Failed to malloc cmd for setting net.mptcp.enabled");
+		remove_netns(name);
 		return -1;
 	}
 
