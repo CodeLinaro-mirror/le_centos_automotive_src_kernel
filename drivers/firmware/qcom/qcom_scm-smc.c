@@ -24,6 +24,8 @@ struct arm_smccc_args {
 	unsigned long args[8];
 };
 
+static DEFINE_MUTEX(qcom_scm_lock);
+
 #define QCOM_SCM_EBUSY_WAIT_MS 30
 #define QCOM_SCM_EBUSY_MAX_RETRY 20
 
@@ -151,11 +153,11 @@ static int __scm_smc_do(struct device *dev, struct arm_smccc_args *smc,
 	}
 
 	do {
-		down(&qcom_scm_sem_lock);
+		mutex_lock(&qcom_scm_lock);
 
 		ret = __scm_smc_do_quirk_handle_waitq(dev, smc, res);
 
-		up(&qcom_scm_sem_lock);
+		mutex_unlock(&qcom_scm_lock);
 
 		if (ret)
 			return ret;
