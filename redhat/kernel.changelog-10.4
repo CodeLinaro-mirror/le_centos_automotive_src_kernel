@@ -1,3 +1,853 @@
+* Mon Dec 07 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-293.el10]
+- get rid of busy-waiting in shrink_dcache_tree() (Ian Kent) [RHEL-253213]
+- dcache.c: more idiomatic "positives are not allowed" sanity checks (Ian Kent) [RHEL-253213]
+- struct dentry: make ->d_u anonymous (Ian Kent) [RHEL-253213]
+- for_each_alias(): helper macro for iterating through dentries of given inode (Ian Kent) [RHEL-253213]
+- OPP: Fix the return value in dev_pm_opp_get_of_node() kernel-doc (Mattijs Korpershoek) [RHEL-316703]
+- opp: fix use after free in _update_opp_table_clk() (Mattijs Korpershoek) [RHEL-316703]
+- opp: Use %%pe to print symbolic error name (Mattijs Korpershoek) [RHEL-316703]
+- OPP: of: Fix potential multiplication overflow when calculating freq (Mattijs Korpershoek) [RHEL-316703]
+- opp: Use clk_get_optional() to avoid leaving opp_table->clk as an error pointer (Mattijs Korpershoek) [RHEL-316703]
+- OPP: Fix cleanup ordering (Mattijs Korpershoek) [RHEL-316703] {CVE-2026-93069}
+- OPP: of: Fix potential memory leak in opp_parse_supplies() (Mattijs Korpershoek) [RHEL-316703]
+- OPP: Fix race between OPP addition and lookup (Mattijs Korpershoek) [RHEL-316703] {CVE-2026-74405}
+- OPP: Move break out of scoped_guard in dev_pm_opp_xlate_required_opp() (Mattijs Korpershoek) [RHEL-316703]
+- OPP: debugfs: Use performance level if available to distinguish between rates (Mattijs Korpershoek) [RHEL-316703]
+- OPP: Return correct value in dev_pm_opp_get_level (Mattijs Korpershoek) [RHEL-316703]
+- OPP: of: Simplify with scoped for each OF child loop (Mattijs Korpershoek) [RHEL-316703]
+- OPP: Initialize scope-based pointers inline (Mattijs Korpershoek) [RHEL-316703]
+- OPP: Add support to find OPP for a set of keys (Mattijs Korpershoek) [RHEL-316703]
+- OPP: switch to use kmemdup_array() (Mattijs Korpershoek) [RHEL-316703]
+- OPP: Add dev_pm_opp_set_level() (Mattijs Korpershoek) [RHEL-316703]
+- OPP: Use mutex locking guards (Mattijs Korpershoek) [RHEL-316703]
+- OPP: Return opp_table from dev_pm_opp_get_opp_table_ref() (Mattijs Korpershoek) [RHEL-316703]
+- OPP: Remove _get_opp_table_kref() (Mattijs Korpershoek) [RHEL-316703]
+- OPP: Return opp from dev_pm_opp_get() (Mattijs Korpershoek) [RHEL-316703]
+- OPP: Define and use scope-based cleanup helpers (Mattijs Korpershoek) [RHEL-316703]
+- OPP: Use scope-based OF cleanup helpers (Mattijs Korpershoek) [RHEL-316703]
+- OPP: OF: Fix an OF node leak in _opp_add_static_v2() (Mattijs Korpershoek) [RHEL-316703]
+- opp: core: Fix off by one in dev_pm_opp_get_bw() (Mattijs Korpershoek) [RHEL-316703]
+- dt-bindings: opp: h6: Add A100 operating points (Mattijs Korpershoek) [RHEL-316703]
+- dt-bindings: opp: operating-points-v2-ti-cpu: Describe opp-supported-hw (Mattijs Korpershoek) [RHEL-316703]
+- OPP: Remove unused declarations in header file (Mattijs Korpershoek) [RHEL-316703]
+- PM / OPP: Add reference counting helpers for Rust implementation (Mattijs Korpershoek) [RHEL-316703]
+- opp: core: implement dev_pm_opp_get_bw (Mattijs Korpershoek) [RHEL-316703]
+- mm/vma: fix expansion of VMA_MIXEDMAP_BIT VMAs (Luiz Capitulino) [RHEL-306193]
+- selftests: add check for seg6 tunsrc (Stella Stamou) [RHEL-263875]
+- seg6: add per-route tunnel source address (Stella Stamou) [RHEL-263875]
+- ovl: set OVL_WHITEOUTS before publishing the upper dir (CKI Backport Bot) [RHEL-311399] {CVE-2026-99424}
+- perf pmus: Treat both numbers of NVIDIA PCIe PMU names as suffix (Anubhav Shelat) [RHEL-287120]
+- perf stat: Check merged PMU instance's cpumasks when skipping zero counts (Anubhav Shelat) [RHEL-287120]
+- perf jevents: Add support for NVIDIA Tegra410 C2C PMU aliasing (Anubhav Shelat) [RHEL-287120]
+- perf jevents: Add support for NVIDIA Tegra410 CPU Memory Latency PMU aliasing (Anubhav Shelat) [RHEL-287120]
+- perf jevents: Add support for NVIDIA Tegra410 PCIE-TGT PMU aliasing (Anubhav Shelat) [RHEL-287120]
+- perf jevents: Add support for NVIDIA Tegra410 PCIE PMU aliasing (Anubhav Shelat) [RHEL-287120]
+- perf jevents: Add support for NVIDIA Tegra410 UCF PMU aliasing (Anubhav Shelat) [RHEL-287120]
+- net/mlx5: Fix slab-out-of-bounds when handling team device events (Anirudh Virdi) [RHEL-307193]
+- net: stmmac: Add UltraRISC DP1000 GMAC support (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: eic7700: Use common RGMII delay handling (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: sophgo: Use common RGMII delay handling (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: Add common internal RGMII delay handling (Jennifer Berringer) [RHEL-291521]
+- net: spacemit: k1_emac: Remove comma after sentinel-entry in match-table (Jennifer Berringer) [RHEL-291521]
+- net: spacemit: clear TX descriptor on fragment mapping failure (Jennifer Berringer) [RHEL-291521] {CVE-2026-98592}
+- net: stmmac: move probe/remove calling of init/exit (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: remove unnecessary .pkt_route queue initialisation (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: remove unnecessary .prio queue initialisation (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: remove unnecessary .use_prio queue initialisation (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: setup default RX channel map in stmmac_plat_dat_alloc() (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: move initialisation of queues_to_use to stmmac_plat_dat_alloc() (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: move initialisation of unicast_filter_entries to stmmac_plat_dat_alloc() (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: move initialisation of multicast_filter_bins to stmmac_plat_dat_alloc() (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: move initialisation of maxmtu to stmmac_plat_dat_alloc() (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: move initialisation of clk_csr to stmmac_plat_dat_alloc() (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: move initialisation of phy_addr to stmmac_plat_dat_alloc() (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: add stmmac_plat_dat_alloc() (Jennifer Berringer) [RHEL-291521]
+- net: stmmac: Add a devlink attribute to control timestamping mode (Jennifer Berringer) [RHEL-291521]
+- redhat/configs: riscv: Enable DWMAC_ULTRARISC (Jennifer Berringer) [RHEL-291521]
+- xdp: reject clones that overrun skb_shared_info tailroom (CKI Backport Bot) [RHEL-301721] {CVE-2026-74616}
+- tcp: prevent collapsing skbs across boundary in rtx queue (CKI Backport Bot) [RHEL-301507] {CVE-2026-98549}
+- net: ethtool: reject an out of range hwtstamp provider index (Mohammad Heib) [RHEL-281736]
+- microchip: lan865x: move setting of netops to fix crash (Mohammad Heib) [RHEL-281736]
+- net: ethernet: aeroflex: move setting of netops to fix crash (Mohammad Heib) [RHEL-281736]
+- net: ethoc: move setting of netops to fix crash (Mohammad Heib) [RHEL-281736]
+- net: au1000: move setting of netops to fix crash (Mohammad Heib) [RHEL-281736]
+- net: mv643xx: move setting of netops to fix crash (Mohammad Heib) [RHEL-281736]
+- net: ethernet: actions: Move setting of netops to fix crash (Mohammad Heib) [RHEL-281736]
+- net: hisilicon: hip04_eth: Move setting of netops to fix crash (Mohammad Heib) [RHEL-281736]
+- net: hisilicon: hisi_femac: Move setting of netops to fix crash (Mohammad Heib) [RHEL-281736]
+- net: ethtool: let tsconfig reach a PHY-only timestamp provider (Mohammad Heib) [RHEL-281736]
+- net: ethtool: keep rtnl_lock for the ioctl self test (Mohammad Heib) [RHEL-281736]
+- ethtool: remove unused __ETHTOOL_LINK_MODE_MASK_NWORDS (Mohammad Heib) [RHEL-281736]
+- ethtool: tsconfig: reject zero-valued tx_type and rx_filter bitsets (Mohammad Heib) [RHEL-281736]
+- ethtool: link 10000baseCR to SFF-8431, Appendix-E SFP+ DA (Mohammad Heib) [RHEL-281736]
+- net: Defer netdev KOBJ_ADD uevent until the device is published (Mohammad Heib) [RHEL-281736]
+- ethtool: Embed FEC hist ranges as buffer in struct (Mohammad Heib) [RHEL-281736]
+- ethtool: rss: Fix hfunc and input_xfrm parsing on big endian (Mohammad Heib) [RHEL-281736]
+- net: ethtool: keep rtnl_lock for ops using ethtool_op_get_link() (Mohammad Heib) [RHEL-281736]
+- ethtool: tsconfig: always take rtnl_lock (Mohammad Heib) [RHEL-281736]
+- docs: net: ethtool: document ops-locked drivers and op_needs_rtnl (Mohammad Heib) [RHEL-281736]
+- net: ethtool: optionally skip rtnl_lock on IOCTL path (Mohammad Heib) [RHEL-281736]
+- net: ethtool: ioctl: concentrate the locking (Mohammad Heib) [RHEL-281736]
+- net: ethtool: optionally skip rtnl_lock in RSS context handlers (Mohammad Heib) [RHEL-281736]
+- net: ethtool: optionally skip rtnl_lock in ethnl_act_module_fw_flash() (Mohammad Heib) [RHEL-281736]
+- net: ethtool: optionally skip rtnl_lock in ethnl_tsinfo_dumpit() (Mohammad Heib) [RHEL-281736]
+- net: ethtool: optionally skip rtnl_lock in cable test handlers (Mohammad Heib) [RHEL-281736]
+- net: ethtool: optionally skip rtnl_lock on Netlink path for SET ops (Mohammad Heib) [RHEL-281736]
+- net: ethtool: optionally skip rtnl_lock on Netlink path for GET ops (Mohammad Heib) [RHEL-281736]
+- net: ethtool: make dev->hwprov ops-protected (Mohammad Heib) [RHEL-281736]
+- net: ethtool: relax ethnl_req_get_phydev() locking assertion (Mohammad Heib) [RHEL-281736]
+- net: ethtool: serialize broadcast notification sequence allocation (Mohammad Heib) [RHEL-281736]
+- net: ethtool: make sure __ethtool_get_link_ksettings() is ops-locked (Mohammad Heib) [RHEL-281736]
+- scsi: fcoe: don't recurse on the netdev's ops lock (Mohammad Heib) [RHEL-281736]
+- leds: trigger: netdev: don't recurse on the netdev ops lock (Mohammad Heib) [RHEL-281736]
+- net: sched: don't recurse on the netdev ops lock in qdiscs (Mohammad Heib) [RHEL-281736]
+- net: bridge: don't recurse on the port's netdev ops lock (Mohammad Heib) [RHEL-281736]
+- net: team: don't recurse on the port's netdev ops lock (Mohammad Heib) [RHEL-281736]
+- net: bonding: don't recurse on the slave's netdev ops lock (Mohammad Heib) [RHEL-281736]
+- net: ethtool: add netif_get_link_ksettings() for correct ops-locked use (Mohammad Heib) [RHEL-281736]
+- net: document NETDEV_CHANGENAME as ops locked (Mohammad Heib) [RHEL-281736]
+- net: ethtool: cmis_cdb: hold instance lock for ops locked devices (Mohammad Heib) [RHEL-281736]
+- net: rename netdev_ops_assert_locked() (Mohammad Heib) [RHEL-281736]
+- net: ethtool: don't take rtnl_lock for global string dump (Mohammad Heib) [RHEL-281736]
+- ethtool: eeprom: add more safeties to EEPROM Netlink fallback (Mohammad Heib) [RHEL-281736]
+- ethtool: eeprom: add missing ethnl_ops_begin() / _complete() during fallback (Mohammad Heib) [RHEL-281736]
+- ethtool: strset: fix header attribute index in ethnl_req_get_phydev() (Mohammad Heib) [RHEL-281736]
+- ethtool: tsinfo: don't pass ERR_PTR to genlmsg_cancel on prepare failure (Mohammad Heib) [RHEL-281736]
+- ethtool: tsinfo: fix uninitialized stats on the by-PHC path (Mohammad Heib) [RHEL-281736]
+- ethtool: tsconfig: fix missing ethnl_ops_complete() (Mohammad Heib) [RHEL-281736]
+- ethtool: pse-pd: fix missing ethnl_ops_complete() (Mohammad Heib) [RHEL-281736]
+- ethtool: linkstate: fix unbalanced ethnl_ops_complete() on PHY lookup error (Mohammad Heib) [RHEL-281736]
+- ethtool: tsconfig: fix reply error handling (Mohammad Heib) [RHEL-281736]
+- ethtool: cmis: validate fw->size against start_cmd_payload_size (Mohammad Heib) [RHEL-281736]
+- ethtool: cmis: validate start_cmd_payload_size from module (Mohammad Heib) [RHEL-281736]
+- ethtool: cmis: fix u16-to-u8 truncation of msleep_pre_rpl (Mohammad Heib) [RHEL-281736]
+- ethtool: module: fix cleanup if socket used for flashing multiple devices (Mohammad Heib) [RHEL-281736]
+- ethtool: module: check fw_flash_in_progress under rtnl_lock (Mohammad Heib) [RHEL-281736]
+- ethtool: module: avoid racy updates to dev->ethtool bitfield (Mohammad Heib) [RHEL-281736]
+- ethtool: module: avoid leaking a netdev ref on module flash errors (Mohammad Heib) [RHEL-281736]
+- ethtool: module: call ethnl_ops_complete() on module flash errors (Mohammad Heib) [RHEL-281736]
+- ethtool: rss: avoid device context leak on reply-build failure (Mohammad Heib) [RHEL-281736]
+- ethtool: rss: fix hkey leak when indir_size is 0 (Mohammad Heib) [RHEL-281736]
+- ethtool: rss: fix indir_table and hkey leak on get_rxfh failure (Mohammad Heib) [RHEL-281736]
+- ethtool: rss: fix falsely ignoring indir table updates (Mohammad Heib) [RHEL-281736]
+- ethtool: rss: add missing errno on RSS context delete (Mohammad Heib) [RHEL-281736]
+- ethtool: rss: avoid modifying the RSS context response (Mohammad Heib) [RHEL-281736]
+- net/ethtool: drop duplicate TSCONFIG HWTSTAMP BUILD_BUG_ON from SET handler (Mohammad Heib) [RHEL-281736]
+- ethtool: fix ethnl_bitmap32_not_zero() bit interval semantics (Mohammad Heib) [RHEL-281736]
+- net: ethtool: phy: avoid NULL deref when PHY driver is unbound (Mohammad Heib) [RHEL-281736]
+- net: ethtool: fix missing closing paren in rings_reply_size() (Mohammad Heib) [RHEL-281736]
+- net: ethtool: fix NULL pointer dereference in phy_reply_size (Mohammad Heib) [RHEL-281736]
+- ethtool: strset: check nla_len overflow (Mohammad Heib) [RHEL-281736]
+- netlink: add a nla_nest_end_safe() helper (Mohammad Heib) [RHEL-281736]
+- tools: ynl: ethtool: add --dbg-small-recv option (Mohammad Heib) [RHEL-281736]
+- tools: ynl: ethtool: use doit instead of dumpit for per-device GET (Mohammad Heib) [RHEL-281736]
+- tools: ynl: move ethtool.py to selftest (Mohammad Heib) [RHEL-281736]
+- nvme: nvme-fc: Fix nvme_fc_create_hw_io_queues() queue deletion in error path (Jesse Taube) [RHEL-293577]
+- IB/isert: post the full-feature receive buffers after session registration (Kamal Heib) [RHEL-283114] {CVE-2026-90293}
+- RDMA/srp: bound SRP_RSP sense copy by the received length (Kamal Heib) [RHEL-283114] {CVE-2026-53186}
+- RDMA/srpt: fix integer overflow in immediate data length check (Kamal Heib) [RHEL-283114 RHEL-283444] {CVE-2026-74394}
+- RDMA/mlx5: Drain RCU callbacks during module teardown (Kamal Heib) [RHEL-283114]
+- RDMA/ipoib: Drain RCU callbacks during module teardown (Kamal Heib) [RHEL-283114] {CVE-2026-93108}
+- IB/isert: reject PDUs declaring more data than was received (Kamal Heib) [RHEL-283114 RHEL-285645] {CVE-2026-90414}
+- IB/isert: reject login PDUs declaring more data than was received (Kamal Heib) [RHEL-283114 RHEL-293766] {CVE-2026-90413}
+- RDMA/srp: fix heap information leak on a truncated SRP_CRED_REQ (Kamal Heib) [RHEL-283114] {CVE-2026-90307}
+- IB/isert: delay the final Login Response until the session is registered (Kamal Heib) [RHEL-282941 RHEL-283114] {CVE-2026-90294}
+- RDMA/srpt: Fix srpt_alloc_rw_ctxs() unwind counters (Kamal Heib) [RHEL-283114] {CVE-2026-100075}
+- IB/iser: reject a remote invalidation of an unregistered direction (Kamal Heib) [RHEL-283114] {CVE-2026-98358}
+- IB/isert: wait for deferred control PDU completions before releasing the connection (Kamal Heib) [RHEL-283114] {CVE-2026-98357}
+- IB/IPoIB: Avoid restoring OPER_UP after multicast flush (Kamal Heib) [RHEL-283114] {CVE-2026-98347}
+- selftests/x86: Add selftests include path for kselftest.h after centralization (John J. Coleman) [RHEL-271179]
+- selftests/mm: retry migration failures for the full runtime (John J. Coleman) [RHEL-184028 RHEL-271179]
+- selftests/mm: skip hard dirty page-cache test on NFS (John J. Coleman) [RHEL-184028 RHEL-271179]
+- selftests/mm: skip guard hole-punch test if MADV_REMOVE is unsupported (John J. Coleman) [RHEL-184028 RHEL-271179]
+- selftests/mm: skip COW tmpfile cases when fallocate() is unsupported (John J. Coleman) [RHEL-184028 RHEL-271179]
+- selftests/mm: cleanup -Wformat issues in hugetlb-mmap (John J. Coleman) [RHEL-271179]
+- selftests/mm: handle EINVAL when configuring gigantic hugepages (John J. Coleman) [RHEL-271179]
+- selftests/mm: thuge-gen: fix test_shmget() for PAGE_SIZE check (John J. Coleman) [RHEL-271179]
+- selftests/mm: run_vmtests.sh: drop detection and setup of HugeTLB (John J. Coleman) [RHEL-182306 RHEL-182518 RHEL-182956 RHEL-184726 RHEL-222060 RHEL-248172 RHEL-271179]
+- selftests/mm: run_vmtests.sh: free memory if available memory is low (John J. Coleman) [RHEL-271179]
+- selftests/mm: va_high_addr_switch.sh: drop huge pages setup (John J. Coleman) [RHEL-271179]
+- selftests/mm: va_high_addr_switch: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: uffd-wp-mremap: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: uffd-unit-tests: add setup of HugeTLB pages (John J. Coleman) [RHEL-222060 RHEL-271179]
+- selftests/mm: uffd-stress: use hugetlb_save and alloc huge pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: thuge-gen: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: protection_keys: use library code for HugeTLB setup (John J. Coleman) [RHEL-271179]
+- selftests/mm: pagemap_ioctl: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: migration: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugetlb-vmemmap: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugetlb-soft-offline: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugetlb-shm: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugetlb-mremap: add setup of HugeTLB pages (John J. Coleman) [RHEL-182306 RHEL-248172 RHEL-271179]
+- selftests/mm: hugetlb-mmap: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugetlb_madv_vs_map: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugetlb-madvise: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugetlb_fault_after_madv: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugepage_dio: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: hmm-tests: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: gup_test: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: gup_longterm: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: cow: add setup of HugeTLB pages (John J. Coleman) [RHEL-271179]
+- selftests/mm: compaction_test: use HugeTLB helpers ... (John J. Coleman) [RHEL-182956 RHEL-184726 RHEL-271179]
+- selftests/mm: vm_util: add helpers to set and restore shm limits (John J. Coleman) [RHEL-271179]
+- selftests/mm: move read_file(), read_num() and write_num() to vm_util (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugepage_settings: add APIs for HugeTLB setup and teardown (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugepage_settings: rename and rework get_free_hugepages() (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugepage_settings: add APIs to get and set nr_hugepages (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugepage_settings: use unsigned long in detect_hugetlb_page_size (John J. Coleman) [RHEL-271179]
+- selftests/mm: move HugeTLB helpers to hugepage_settings (John J. Coleman) [RHEL-271179]
+- selftests/mm: rename thp_settings.[ch] to hugepage_settings.[ch] (John J. Coleman) [RHEL-271179]
+- selftests/mm: add atexit() and signal handlers to thp_settings (John J. Coleman) [RHEL-271179]
+- selftests/mm: va_high_addr_switch: use kselftest framework (John J. Coleman) [RHEL-271179]
+- selftests/mm: uffd-unit-tests: use kselftest framework (John J. Coleman) [RHEL-271179]
+- selftests/mm: uffd-stress: use kselftest framework (John J. Coleman) [RHEL-271179]
+- selftests/mm: uffd-common: use kselftest framework (John J. Coleman) [RHEL-271179]
+- selftests/mm: protection_keys: use kselftest framework (John J. Coleman) [RHEL-271179]
+- selftests/mm: protection_keys: use descriptive test names in the output (John J. Coleman) [RHEL-271179]
+- selftests/mm: ksm_tests: use kselftest framework (John J. Coleman) [RHEL-271179]
+- selftests/mm: khugepaged: use kselftest framework (John J. Coleman) [RHEL-271179]
+- selftests/mm: khugepaged: group tests in an array (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugetlb-read-hwpoison: use kselftest framework (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugetlb_madv_vs_map: use kselftest framework (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugetlb-madvise: use kselftest framework (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugetlb-vmemmap: use kselftest framework (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugetlb-shm: use kselftest framework (John J. Coleman) [RHEL-271179]
+- selftests/mm: rename hugepage-* tests to hugetlb-* (John J. Coleman) [RHEL-271179]
+- selftests/mm: merge map_hugetlb into hugepage-mmap (John J. Coleman) [RHEL-271179]
+- selftests/mm: run_vmtests.sh: don't gate THP and KSM tests on HAVE_HUGEPAGES (John J. Coleman) [RHEL-271179]
+- selftests/mm: migration: properly cleanup fork()ed processes (John J. Coleman) [RHEL-271179]
+- selftests/mm: migration: make nthreads represent number of working threads (John J. Coleman) [RHEL-271179 RHEL-287069]
+- selftests/mm: migration: don't assume huge page is TWOMEG (John J. Coleman) [RHEL-271179]
+- selftests/mm: hugetlb-read-hwpoison: add SIGBUS handler (John J. Coleman) [RHEL-271179]
+- selftests/mm: move thp_is_enabled() conditional to correct function (John J. Coleman) [RHEL-271179]
+- selftests: complete kselftest include centralization (John J. Coleman) [RHEL-271179]
+Resolves: RHEL-182306, RHEL-182518, RHEL-182956, RHEL-184028, RHEL-184726, RHEL-222060, RHEL-248172, RHEL-253213, RHEL-263875, RHEL-271179, RHEL-281736, RHEL-282941, RHEL-283114, RHEL-283444, RHEL-285645, RHEL-287069, RHEL-287120, RHEL-291521, RHEL-293577, RHEL-293766, RHEL-301507, RHEL-301721, RHEL-306193, RHEL-307193, RHEL-311399, RHEL-316703
+
+* Thu Dec 03 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-292.el10]
+- btrfs: don't propagate EXTENT_FLAG_LOGGING to split extent maps (CKI Backport Bot) [RHEL-321188] {CVE-2026-68442}
+- mlxsw: spectrum_ptp: Fix napi_gro_receive() call from GC workqueue context (CKI Backport Bot) [RHEL-316894] {CVE-2026-98050}
+- KVM: s390: Take srcu when importing watchpoint data (CKI Backport Bot) [RHEL-293911] {CVE-2026-89922}
+- treewide: refresh kmalloc_obj() conversions [pmdomain] (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: add support system-wide resume latency constraints (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: add genpd_for_each_child() helper (Eric Chanudet) [RHEL-315638]
+- PM / QoS: add lockless read for flags (Eric Chanudet) [RHEL-315638]
+- PM / QoS: add flag to indicate latency applies system-wide (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx93-blk-ctrl: Use pm_runtime_resume_and_get() (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx8m-blk-ctrl: Use pm_runtime_resume_and_get() (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx: gpcv2: Use pm_runtime_resume_and_get() (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Fall back to node name for idle states (Eric Chanudet) [RHEL-315638]
+- pmdomain: fix typo "releated" in comment (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx: Propagate SCU provider registration failures (Eric Chanudet) [RHEL-315638]
+- pmdomain: renesas: rcar: Make area arrays const (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Add a genpd config to support unknown initial status (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Allow a non-CPU device in a CPU PM domain to do power on (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Rename genpd_status_on() (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add RPMh power domains for SM7250 (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add NMXC power domain for Nord (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom,rpmhpd: Add NMXC power domain index (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add power domains for Kuno (Eric Chanudet) [RHEL-315638]
+- pmdomain: renesas: rcar-sysc: Update description of chan_offs, chan_bit, isr_bit (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx8m-blk-ctrl: Serialize power on/off across sibling domains (Eric Chanudet) [RHEL-315638]
+- Revert "pmdomain: qcom: rpmhpd: Add missing MXC and MMCX power domains for Eliza" (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx: scu-pd: allow building as a module (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx8m{p,}-blk-ctrl: Add MODULE_DESCRIPTION (Eric Chanudet) [RHEL-315638]
+- redhat/configs: Set CONFIG_IMX{8M,9}_BLK_CTRL explicitly (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx: Make IMX8M/IMX9 BLK_CTRL tristate (Eric Chanudet) [RHEL-315638]
+- pmdomain: tegra: Add support for multi-socket platforms (Eric Chanudet) [RHEL-315638]
+- pmdomain: bcm: bcm2835-power: Raise ASB poll timeout to 100us (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Skip retention by default (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom,rpmpd: document the Eliza RPMh Power Domains (Eric Chanudet) [RHEL-315638]
+- pmdomain: bcm: bcm2835: handle genpd provider registration errors (Eric Chanudet) [RHEL-315638]
+- pmdomain: arm: Grammar s/may needed/may be needed/ (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Sort table entries by index name (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add missing MXC and MMCX power domains for Eliza (Eric Chanudet) [RHEL-315638]
+- pmdomain: arm: Fix -EINVAL from scmi_pd_set_perf_state() on state 0 (Eric Chanudet) [RHEL-315638]
+- pmdomain: mediatek: Fix mt8183 hang on boot (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx: Fix i.MX8MP VC8000E power up sequence (Eric Chanudet) [RHEL-315638] {CVE-2026-72007}
+- pmdomain: imx: Fix i.MX8MP power notifier (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx93-blk-ctrl: Extract PHY as shared domain for DSI/CSI (Eric Chanudet) [RHEL-315638] {CVE-2026-72009}
+- dt-bindings: power: imx93: Add MIPI PHY power domain (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: fix unused variable warning with !PM_GENERIC_DOMAINS_OF (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: fix early domain registration (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add power domains for Nord SoC (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom,rpmhpd: Add RPMh power domain for Nord SoC (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: switch to dynamic root device (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: Unify user-visible "Qualcomm" name (Eric Chanudet) [RHEL-315638]
+- pmdomain: arm_scmi: add support for domain hierarchies (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: Add power-domains-child-ids property (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: add support for power-domains-child-ids (Eric Chanudet) [RHEL-315638]
+- pmdomain: ti_sci: add wakeup constraint to parent devices of wakeup source (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Fix detach procedure for virtual devices in genpd (Eric Chanudet) [RHEL-315638] {CVE-2026-46292}
+- dt-bindings: power: qcom,rpmhpd: Fix whitespace in RPMHPD defines (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add power domains for Hawi SoC (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom,rpmhpd: Add RPMh power domain for Hawi SoC (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: cpr: add COMPILE_TEST support (Eric Chanudet) [RHEL-315638]
+- PM: domains: De-constify fields in struct dev_pm_domain_attach_data (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: cpr: simplify main allocation (Eric Chanudet) [RHEL-315638]
+- pmdomain: bcm: bcm2835-power: Replace open-coded polling with readl_poll_timeout_atomic() (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add Eliza RPMh Power Domains (Eric Chanudet) [RHEL-315638]
+- pmdomain: arm: Add print after a successful probe for SCMI power domains (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Extend statistics for domain idle states with s2idle data (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Show latency/residency for domain idle states in debugfs (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Restructure domain idle states data for genpd in debugfs (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx: scu-pd: Fix device_node reference leak during ->probe() (Eric Chanudet) [RHEL-315638]
+- pmdomain: ti_sci: handle wakeup constraint for out-of-band wakeup (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx93-blk-ctrl: add support for optional subnodes (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx93-blk-ctrl: convert to devm_* only (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx93-blk-ctrl: cleanup error path (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx8mp-blk-ctrl: Keep the NOC_HDCP clock enabled (Eric Chanudet) [RHEL-315638] {CVE-2026-31655}
+- pmdomain: bcm: bcm2835-power: Increase ASB control timeout (Eric Chanudet) [RHEL-315638] {CVE-2026-31550}
+- pmdomain: bcm: bcm2835-power: Fix broken reset status read (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx: gpcv2: Discard pm_runtime_put() return value (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx8mp-blk-ctrl: Keep usb phy power domain on for system wakeup (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx8mp-blk-ctrl: Keep gpc power domain on for system wakeup (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx8m-blk-ctrl: fix out-of-range access of bc->domains (Eric Chanudet) [RHEL-315638] {CVE-2026-23187}
+- pmdomain: imx: gpcv2: Fix the imx8mm gpu hang due to wrong adb400 reset (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx8m-blk-ctrl: Remove separate rst and clk mask for 8mq vpu (Eric Chanudet) [RHEL-315638] {CVE-2026-23116}
+- arm64: dts: qcom: sc8280xp: Add missing VDD_MXC links (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add MXC to SC8280XP (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom,rpmpd: Add SC8280XP_MXC_AO (Eric Chanudet) [RHEL-315638]
+- pmdomain: bcm: bcm2835-power: Prepare to support BCM2712 (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add RPMh power domain support for Kaanapali (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom,rpmpd: add new RPMH levels (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom,rpmpd: document the Kaanapali RPMh Power Domains (Eric Chanudet) [RHEL-315638]
+- pmdomain: Respect the CPU system wakeup QoS limit for cpuidle (Eric Chanudet) [RHEL-315638]
+- pmdomain: tegra: Add GENPD_FLAG_NO_STAY_ON flag (Eric Chanudet) [RHEL-315638]
+- pmdomain: arm: scmi: Fix genpd leak on provider registration failure (Eric Chanudet) [RHEL-315638] {CVE-2025-68204}
+- pmdomain: ti-sci: Set PD on/off state according to the HW state (Eric Chanudet) [RHEL-315638]
+- pmdomain: mediatek: Convert all SoCs to new style regmap retrieval (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx93-blk-ctrl: mask DSI and PXP PD domain register on i.MX91 (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx93-blk-ctrl: use ARRAY_SIZE() instead of hardcode number (Eric Chanudet) [RHEL-315638]
+- soc/tegra: pmc: Ensure power-domains are in a known state (Eric Chanudet) [RHEL-315638]
+- pmdomain: mediatek: set default off flag for MT8195 AUDIO power domain (Eric Chanudet) [RHEL-315638]
+- pmdomain: renesas: rcar-gen4-sysc: Don't keep unused PM domains powered-on (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Restore behaviour for disabling unused PM domains (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom-rpmpd: add generic bindings for RPM power domains (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom-rpmpd: sort out entries (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom-rpmpd: split RPMh domains definitions (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add Glymur RPMh Power Domains (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: rpmpd: Add Glymur power domains (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: introduce dev_pm_genpd_is_on() (Eric Chanudet) [RHEL-315638]
+- pmdomain: ti: Select PM_GENERIC_DOMAINS (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Leave powered-on genpds on until sync_state (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Leave powered-on genpds on until late_initcall_sync (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Default to use of_genpd_sync_state() for genpd providers (Eric Chanudet) [RHEL-315638]
+- driver core: Add dev_set_drv_sync_state() (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Add common ->sync_state() support for genpd providers (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Use of_genpd_sync_state() (Eric Chanudet) [RHEL-315638]
+- soc/tegra: pmc: Opt-out from genpd's common ->sync_state() support (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Prepare to add the common ->sync_state() support (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Export a common ->sync_state() helper for genpd providers (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Add the genpd->dev to the genpd provider bus (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Add a bus and a driver for genpd providers (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Prevent registering devices before the bus (Eric Chanudet) [RHEL-315638]
+- pmdomain: renesas: rcar-gen4-sysc: Move init to postcore_initcall (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add Milos power domains (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom,rpmpd: document the Milos RPMh Power Domains (Eric Chanudet) [RHEL-315638]
+- pmdomain: renesas: sort Renesas Kconfig configs (Eric Chanudet) [RHEL-315638]
+- pmdomain: renesas: use menu for Renesas (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Use of_fwnode_handle() (Eric Chanudet) [RHEL-315638]
+- pmdomain: arm: scmi_pm_domain: remove code clutter (Eric Chanudet) [RHEL-315638]
+- pmdomain: apple: Drop default ARCH_APPLE in Kconfig (Eric Chanudet) [RHEL-315638]
+- imx8m-blk-ctrl: set ISI panic write hurry level (Eric Chanudet) [RHEL-315638]
+- pmdomain: governor: Consider CPU latency tolerance from pm_domain_cpu_gov (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Use genpd->opp_table to simplify error/remove path (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Simplify return statement in genpd_power_off() (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Convert genpd_power_off() to void (Eric Chanudet) [RHEL-315638]
+- pmdomain: arm: Do not enable by default during compile testing (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add SM4450 power domains (Eric Chanudet) [RHEL-315638]
+- pmdomain: bcm: bcm2835-power: Use devm_clk_get_optional (Eric Chanudet) [RHEL-315638]
+- pmdomain: mediatek: Bump maximum bus protect data array elements (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Reset genpd->states to avoid freeing invalid data (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Add residency reflection for domain-idlestates to debugfs (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Fix error checking in genpd_dev_pm_attach_by_id() (Eric Chanudet) [RHEL-315638]
+- pmdomain: renesas: rcar: Remove obsolete nullify checks (Eric Chanudet) [RHEL-315638]
+- pmdomain: arm: scmi_pm_domain: Remove redundant state verification (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx: gpcv2: use proper helper for property detection (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Introduce dev_pm_genpd_rpm_always_on() (Eric Chanudet) [RHEL-315638]
+- pmdomain: bcm2835-power: set flag GENPD_FLAG_ACTIVE_WAKEUP (Eric Chanudet) [RHEL-315638]
+- pmdomain: arm: scmi_pm_domain: Send an explicit request to set the current state (Eric Chanudet) [RHEL-315638]
+- pmdomain: ti_sci: handle wake IRQs for IO daisy chain wakeups (Eric Chanudet) [RHEL-315638]
+- pmdomain: ti_sci: add wakeup constraint management (Eric Chanudet) [RHEL-315638]
+- pmdomain: ti_sci: add per-device latency constraint management (Eric Chanudet) [RHEL-315638]
+- firmware: ti_sci: Introduce Power Management Ops (Eric Chanudet) [RHEL-315638]
+- firmware: ti_sci: Set IO Isolation only if the firmware is capable (Eric Chanudet) [RHEL-315638]
+- firmware: ti_sci: Add system suspend and resume call (Eric Chanudet) [RHEL-315638]
+- firmware: ti_sci: Add support for querying the firmware caps (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx-gpcv2: Suppress bind attrs (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx8m[p]-blk-ctrl: Suppress bind attrs (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: domain-idle-state: Allow idle-state-name (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Support naming idle states (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: add dummy release function to genpd device (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx: gpcv2: fix an OF node reference leak in imx_gpcv2_probe() (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx: gpcv2: Adjust delay after power up handshake (Eric Chanudet) [RHEL-315638] {CVE-2024-56618}
+- pmdomain: core: Fix error path in pm_genpd_init() when ida alloc fails (Eric Chanudet) [RHEL-315638]
+- pmdomain: core: Add missing put_device() (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom,rpmpd: add Turbo L5 corner (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: rpmpd: Fix comment for SM6375 (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add rpmhpd support for SM8750 (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom,rpmpd: document qcs615 RPMh power domains (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom,rpmpd: document the SM8750 RPMh Power Domains (Eric Chanudet) [RHEL-315638]
+- pmdomain: imx: gpcv2: replace dev_err() with dev_err_probe() (Eric Chanudet) [RHEL-315638]
+- pmdomain: ti-sci: Use scope based of_node_put() to simplify code. (Eric Chanudet) [RHEL-315638]
+- pmdomain: ti-sci: Add missing of_node_put() for args.np (Eric Chanudet) [RHEL-315638]
+- pmdomain: ti-sci: set the GENPD_FLAG_ACTIVE_WAKEUP flag for all PM domains (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: add support for SAR2130P (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add qcs615 power domains (Eric Chanudet) [RHEL-315638]
+- pmdomain: qcom: rpmhpd: Add qcs8300 power domains (Eric Chanudet) [RHEL-315638]
+- dt-bindings: power: qcom,rpmpd: document qcs8300 RPMh power domains (Eric Chanudet) [RHEL-315638]
+- x86/mm: Fix global ASID handed out to two processes (CKI Backport Bot) [RHEL-312365] {CVE-2026-99592}
+- sched/core: Avoid requeueing a singleton balance callback (Phil Auld) [RHEL-301948]
+- selftests/sched_ext: Fix rt_stall runner abort (Phil Auld) [RHEL-301948]
+- selftests/sched_ext: Fix rt_stall flaky failure (Phil Auld) [RHEL-301948]
+- sched/idle: Handle offlining first in idle loop (Phil Auld) [RHEL-301948]
+- tick/sched: Fix TOCTOU in nohz idle time fetch (Phil Auld) [RHEL-301948]
+- sched/cputime: Drop now-stale mul_u64_u64_div_u64() over-approximation guard (Phil Auld) [RHEL-301948]
+- sched_ext: Fix stale direct dispatch state in ddsp_dsq_id (Phil Auld) [RHEL-301948] {CVE-2026-31733}
+- sched_ext: Fix is_bpf_migration_disabled() false negative on non-PREEMPT_RCU (Phil Auld) [RHEL-301948] {CVE-2026-31734}
+- sched_ext: Fix SCX_KICK_WAIT deadlock by deferring wait to balance callback (Phil Auld) [RHEL-301948] {CVE-2026-43326}
+- selftests/sched_ext: Skip rt_stall on older kernels and list skipped tests (Phil Auld) [RHEL-301948]
+- selftests/sched_ext: Show failed test names in summary (Phil Auld) [RHEL-301948]
+- selftests/sched_ext: Add test for sched_ext dl_server (Phil Auld) [RHEL-301948]
+- sched_ext: Fix inconsistent NUMA node lookup in scx_select_cpu_dfl() (Phil Auld) [RHEL-301948]
+- sched: idle: Consolidate the handling of two special cases (Phil Auld) [RHEL-301948]
+- btrfs: fix xattr replace when multiple xattrs are packed in the same item (CKI Backport Bot) [RHEL-304081] {CVE-2026-98959}
+- powerpc/mm: support page table check (Mamatha Inamdar) [RHEL-102162]
+- powerpc/mm: use set_pte_at_unchecked() for internal usages (Mamatha Inamdar) [RHEL-102162]
+- powerpc/mm: implement *_user_accessible_page() for ptes (Mamatha Inamdar) [RHEL-102162]
+- mm: provide address parameter to p{te,md,ud}_user_accessible_page() (Mamatha Inamdar) [RHEL-102162]
+- mm/page_table_check: reinstate address parameter in [__]page_table_check_pte_clear() (Mamatha Inamdar) [RHEL-102162]
+- mm: pgtable: make ptep_clear() non-atomic (Mamatha Inamdar) [RHEL-102162]
+- mm/page_table_check: reinstate address parameter in [__]page_table_check_pmd_clear() (Mamatha Inamdar) [RHEL-102162]
+- mm/page_table_check: reinstate address parameter in [__]page_table_check_pud_clear() (Mamatha Inamdar) [RHEL-102162]
+- mm/page_table_check: provide addr parameter to page_table_check_ptes_set() (Mamatha Inamdar) [RHEL-102162]
+- mm/page_table_check: reinstate address parameter in [__]page_table_check_pmd[s]_set() (Mamatha Inamdar) [RHEL-102162]
+- mm/page_table_check: reinstate address parameter in [__]page_table_check_pud[s]_set() (Mamatha Inamdar) [RHEL-102162]
+- arm64/mm: add addr parameter to __ptep_get_and_clear_anysz() (Mamatha Inamdar) [RHEL-102162]
+- arm64/mm: add addr parameter to __set_ptes_anysz() (Mamatha Inamdar) [RHEL-102162]
+- RDMA/core: Validate the passed in fops for ib_get_ucaps() (Kamal Heib) [RHEL-270347] {CVE-2026-53188}
+- RDMA/core: Validate cpu_id against nr_cpu_ids in DMAH alloc (Kamal Heib) [RHEL-270347] {CVE-2026-53187}
+- RDMA/core: Prefer NLA_NUL_STRING (Kamal Heib) [RHEL-270347] {CVE-2026-63860}
+- IB/mad: Drop unmatched RMPP responses before reassembly (Kamal Heib) [RHEL-270347] {CVE-2026-68425}
+- RDMA/ucma: Lock the handler in ucma_set_ib_path() (Kamal Heib) [RHEL-270347] {CVE-2026-89508}
+- RDMA/ucma: Lock the handler in ucma_write_cm_event() (Kamal Heib) [RHEL-270347] {CVE-2026-89507}
+- RDMA/uverbs: Add UVERBS_ATTR_UHW to UVERBS_METHOD_REG_MR (Kamal Heib) [RHEL-270347] {CVE-2026-89506}
+- RDMA/core: Wait for RCU callbacks before unloading ib_core (Kamal Heib) [RHEL-270347] {CVE-2026-93110}
+- RDMA/nldev: validate dynamic counter attribute length (Kamal Heib) [RHEL-270347] {CVE-2026-92523}
+- RDMA/core: Fix use after free in ib_query_qp() (Kamal Heib) [RHEL-270347] {CVE-2026-92512}
+- RDMA/core: Fix potential use after free in ib_destroy_cq_user() (Kamal Heib) [RHEL-270347 RHEL-292815] {CVE-2026-92511}
+- RDMA/core: Fix potential use after free in ib_destroy_srq_user() (Kamal Heib) [RHEL-270347] {CVE-2026-92510}
+- RDMA/core: Fix potential use after free in counter_release() (Kamal Heib) [RHEL-270347] {CVE-2026-92509}
+- RDMA/core: Fix potential use after free in ib_free_cq() (Kamal Heib) [RHEL-270347 RHEL-292853] {CVE-2026-92508}
+- RDMA/core: Fix potential use after free in ib_dealloc_pd_user() (Kamal Heib) [RHEL-270347] {CVE-2026-92507}
+- RDMA/cma: Fix WARNING in res_to_rt (Kamal Heib) [RHEL-270347] {CVE-2026-90218}
+- RDMA/core: Fix potential use after free in uverbs_free_dmah() (Kamal Heib) [RHEL-270347] {CVE-2026-93267}
+- RDMA/counter: Fix num_counters leak on bind_qp failure in alloc_and_bind() (Kamal Heib) [RHEL-270347] {CVE-2026-97477}
+- RDMA/umem: Be careful about boundary conditions in ib_umem_find_best_pgsz() (Kamal Heib) [RHEL-270347] {CVE-2026-97421}
+- RDMA/core: Add rdma_restrack_begin/abort/commit_del() operations (Kamal Heib) [RHEL-270347]
+- RDMA/nldev: Fix locking when accessing mr->pd (Kamal Heib) [RHEL-270347] {CVE-2026-74334}
+- OPP: fix dev_pm_opp_find_bw_*() when bandwidth table not initialized (Jared Kangas) [RHEL-258474] {CVE-2024-58068}
+- ceph: fix memory leak in ceph_mds_auth_match() (CKI Backport Bot) [RHEL-81417] {CVE-2025-21737}
+Resolves: RHEL-102162, RHEL-258474, RHEL-270347, RHEL-292815, RHEL-292853, RHEL-293911, RHEL-301948, RHEL-304081, RHEL-312365, RHEL-315638, RHEL-316894, RHEL-321188, RHEL-81417
+
+* Wed Dec 02 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-291.el10]
+- s390/vfio-ap: fix stale pqap_hook pointer on error in vfio_ap_mdev_set_kvm() (CKI Backport Bot) [RHEL-316099] {CVE-2026-89960}
+- s390/dasd: Read cached unit address and LSS in the CCW build path (Jan Polensky) [RHEL-72671]
+- s390/dasd: Re-enable discard support for ESE volumes (Jan Polensky) [RHEL-72671]
+- s390/dasd: Report ESE capability and format mode at device online (Jan Polensky) [RHEL-72671]
+- s390/dasd: Detect ESE volumes from the on-disk format label (Jan Polensky) [RHEL-72671]
+- s390/dasd: Stamp a format label into newly formatted volumes (Jan Polensky) [RHEL-72671]
+- s390/dasd: Derive adaptive ESE fulltrack heuristic from ft_bias (Jan Polensky) [RHEL-72671]
+- s390/dasd: Add full_track_bias to control fulltrack write mode (Jan Polensky) [RHEL-72671]
+- s390/dasd: Use WRITE_FULL_TRACK in ESE format handler (Jan Polensky) [RHEL-72671]
+- s390/dasd: Add dasd_eckd_build_cp_tpm_writefulltrack() (Jan Polensky) [RHEL-72671]
+- s390/dasd: Extend prepare_itcw() to support WRITE_FULL_TRACK (Jan Polensky) [RHEL-72671]
+- s390/dasd: Add range-based format-track collision detection (Jan Polensky) [RHEL-72671]
+- s390/dasd: Add infrastructure for ESE full-track write (Jan Polensky) [RHEL-72671]
+- s390/dasd: Add defines for the Extended Address Volume track address (Jan Polensky) [RHEL-72671]
+- s390/dasd: Use GFP_KERNEL in dasd_alloc_device() (Jan Polensky) [RHEL-72671]
+- s390/dasd: Optimize max blocks per request for track alignment (Jan Polensky) [RHEL-72671]
+- s390/dasd: Snapshot intrc before freeing the request block (Jan Polensky) [RHEL-72671]
+- s390/dasd: Guard sysfs discipline callbacks against unallocated private data (Jan Polensky) [RHEL-72671]
+- s390/dasd: Propagate partial completion length across ERP recovery (Jan Polensky) [RHEL-72671]
+- s390/dasd: Do not complete a failed ESE read as successful (Jan Polensky) [RHEL-72671]
+- redhat/configs: enable CONFIG_AF_RXRPC_KUNIT_TEST (Paulo Alcantara) [RHEL-315642]
+- smb: client: don't use read data that failed signature verification (Paulo Alcantara) [RHEL-315642]
+- smb: client: do not let the server grow a write subrequest (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix busy dentry on unmount from persistent handle reopen (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix busy dentry and inode on unmount from late oplock break (Paulo Alcantara) [RHEL-315642]
+- smb: client: fail SMB2 responses with a bad signature (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix times assignments in cifs_posix_to_fattr() (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix negative timestamps being read from smb (Paulo Alcantara) [RHEL-315642]
+- smb: client: convert path_consumed to mount charset units (Paulo Alcantara) [RHEL-315642]
+- smb: client: flush deferred handles of other names before a hard link open (Paulo Alcantara) [RHEL-315642]
+- smb: client: hold the inode across cifs_oplock_break() (Paulo Alcantara) [RHEL-315642]
+- smb: client: stop reconnecting and replaying during a forced unmount (Paulo Alcantara) [RHEL-315642]
+- smb: client: fail writeback sends and reopens fast when the server is gone (Paulo Alcantara) [RHEL-315642]
+- smb: client: don't replay handle reopens inside SMB2_open() (Paulo Alcantara) [RHEL-315642]
+- smb: client: let umount -f stop waiting for reconnects on hard mounts (Paulo Alcantara) [RHEL-315642]
+- smb: client: retry writeback after losing the connection, share or handle (Paulo Alcantara) [RHEL-315642]
+- smb: client: retry writes that couldn't be issued due to a reconnect (Paulo Alcantara) [RHEL-315642]
+- smb: client: don't block dying tasks waiting for writeback on fsync (Paulo Alcantara) [RHEL-315642]
+- smb: client: retry writeback on interrupts and allocation failures (Paulo Alcantara) [RHEL-315642]
+- smb: client: don't fail writeback preparation if the task is dying (Paulo Alcantara) [RHEL-315642]
+- smb: client: issue writes from a worker if the task is dying (Paulo Alcantara) [RHEL-315642]
+- smb: client: don't block dying tasks waiting for writeback on close (Paulo Alcantara) [RHEL-315642]
+- smb: client: don't spend read retries on reads cut short by a reconnect (Paulo Alcantara) [RHEL-315642]
+- smb: client: don't retry failed writes forever regardless of mount options (Paulo Alcantara) [RHEL-315642]
+- smb: client: don't give up writeback on the first replayable error (Paulo Alcantara) [RHEL-315642]
+- smb: client: let umount -f abort retried reads and writes (Paulo Alcantara) [RHEL-315642]
+- netfs: don't hang a read whose retry is abandoned (Paulo Alcantara) [RHEL-315642]
+- netfs: keep the prepare_read errno when abandoning read retries (Paulo Alcantara) [RHEL-315642]
+- netfs: preserve prepare_write errno on reissue (Paulo Alcantara) [RHEL-315642]
+- smb: client: don't write back through O_DIRECT handles (Paulo Alcantara) [RHEL-315642]
+- smb: client: hold server ref while queueing reconnect work (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix double conversion of DFS path in setup_dfs_ref() (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix out-of-bounds read in dfs_parse_target_referral() (Paulo Alcantara) [RHEL-315642]
+- smb: client: compare owner and group SIDs using their encoded lengths (Paulo Alcantara) [RHEL-315642]
+- smb: client: validate descriptor headers before query result allocation (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix OOB write when compounding SMB2_IOCTL with encryption (Paulo Alcantara) [RHEL-315642]
+- smb: client: skip NULL channel in __cifs_put_smb_ses() (Paulo Alcantara) [RHEL-315642]
+- smb: client: bound invalid NTLMSSP signature diagnostic (Paulo Alcantara) [RHEL-315642]
+- treewide: refresh kmalloc_obj() conversions [cifs] (Paulo Alcantara) [RHEL-315642]
+- smb: client: validate SMB1 EA list bounds before parsing (Paulo Alcantara) [RHEL-315642] {CVE-2026-99379}
+- smb: client: stop processing a read response after a receive error (Paulo Alcantara) [RHEL-315642] {CVE-2026-99295}
+- smb: client: don't resurrect an exiting tcon from cached dir workers (Paulo Alcantara) [RHEL-315642] {CVE-2026-99386}
+- smb: smbdirect: fix buffer length underflow in RDMA transfers (Paulo Alcantara) [RHEL-315642] {CVE-2026-99388}
+- smb: client: fix early procfs exposure race (Paulo Alcantara) [RHEL-315642] {CVE-2026-99548}
+- smb: client: fix slab-out-of-bounds write in id_mode_to_cifs_acl() (Paulo Alcantara) [RHEL-315642] {CVE-2026-99292}
+- smb: client: hold server info until cifsd exits (Paulo Alcantara) [RHEL-315642] {CVE-2026-99426}
+- smb: client: fix fiemap wild read on empty truncated response (Paulo Alcantara) [RHEL-315642] {CVE-2026-99274}
+- smb: client: validate the data area in SMB2_read() (Paulo Alcantara) [RHEL-315642] {CVE-2026-99272}
+- smb: client: reject short SESSION_SETUP responses (Paulo Alcantara) [RHEL-315642] {CVE-2026-99275}
+- netfs: Restore selective debug mask handling (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix buffer overflow in SMB2_tcon() (Paulo Alcantara) [RHEL-315642] {CVE-2026-99385}
+- smb: client: validate NT transaction response layout and offsets (Paulo Alcantara) [RHEL-315642] {CVE-2026-99380}
+- smb: client: bound POSIX lock data area by response length (Paulo Alcantara) [RHEL-315642] {CVE-2026-99387}
+- smb: smbdirect: don't WARN on an unexpected receive opcode (Paulo Alcantara) [RHEL-315642]
+- smb: smbdirect: don't hand out already failed sockets in smbdirect_socket_accept() (Paulo Alcantara) [RHEL-315642]
+- smb: smbdirect: release failed pending sockets of a listener (Paulo Alcantara) [RHEL-315642] {CVE-2026-99563}
+- smb: smbdirect: don't wait for RDMA_CM_EVENT_DISCONNECTED in smbdirect_socket_destroy_sync() (Paulo Alcantara) [RHEL-315642] {CVE-2026-99564}
+- fscache, cachefiles: Fix resize handling (Paulo Alcantara) [RHEL-315642]
+- cachefiles: Fix unset error when calling netfs_prepare_write_failed() (Paulo Alcantara) [RHEL-315642]
+- netfs: remove unused fscache_internal.h header (Paulo Alcantara) [RHEL-315642]
+- cachefiles: Preset the state xattr when creating a new file (Paulo Alcantara) [RHEL-315642]
+- cachefiles: Don't rely on backing fs storage map for most use cases (Paulo Alcantara) [RHEL-315642]
+- smb: client: reclaim credits for decrypted reads with no matching mid (Paulo Alcantara) [RHEL-315642] {CVE-2026-99383}
+- smb: client: do not pass a NULL buf to is_oplock_break() (Paulo Alcantara) [RHEL-315642] {CVE-2026-99549}
+- rxrpc: Fix return in rxrpc_recvmsg_data() for service calls (Paulo Alcantara) [RHEL-315642]
+- rxrpc: Fix double IRQ enablement (Paulo Alcantara) [RHEL-315642]
+- rxrpc: Fix sendmsg length (Paulo Alcantara) [RHEL-315642]
+- rxrpc: Fix aborting in rxperf test server (Paulo Alcantara) [RHEL-315642]
+- afs: Fix afs to abort the rxrpc call on send error (Paulo Alcantara) [RHEL-315642] {CVE-2026-99348}
+- rxrpc: Fix lack of short-send handling in rxrpc_kernel_send_data() (Paulo Alcantara) [RHEL-315642] {CVE-2026-99349}
+- rxrpc: Fix update of call->tx_pending without holding lock (Paulo Alcantara) [RHEL-315642] {CVE-2026-99350}
+- rxrpc: Fix rxperf test rxgk key kvno to be 0 (Paulo Alcantara) [RHEL-315642]
+- rxrpc: Revert "rxrpc: rxperf: Fix missing decoding of terminal magic cookie" (Paulo Alcantara) [RHEL-315642]
+- smb: client: require stable pages for SMB compression (Paulo Alcantara) [RHEL-315642]
+- smb: client: allocate struct SMB2_sess_data on the stack (Paulo Alcantara) [RHEL-315642]
+- smb: client: allocate struct sess_data on the stack (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from CIFSSMBRenameOpenFile() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from SMBLegacyOpen() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from CIFSPOSIXCreate() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from CIFSPOSIXDelFile() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from ->tree_connect() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from cifs_setup_session() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from ->sess_setup() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop unused nls_table arg from decode_ascii_ssetup() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from decode_unicode_ssetup() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop unused nls_table arg from ascii_ssetup_strings() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from unicode_ssetup_strings() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop unused nls_table arg from ascii_domain_string() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from unicode_domain_string() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop unused nls_table arg from ascii_oslm_strings() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from build_ntlmssp_auth_blob() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from build_ntlmssp_smb3_negotiate_blob() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from build_ntlmssp_negotiate_blob() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from setup_ntlmv2_rsp() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from calc_ntlmv2_hash() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from build_avpair_blob() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from ->set_EA() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from CIFSSMBSetPathInfo() (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop redundant nls_table arg from SMBSetInformation() (Paulo Alcantara) [RHEL-315642]
+- smb: client: size smb2_compound_vars.qi_iov for the padding iov (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove unused num_acl_set stat from cifs_tcon (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove write-only signing_negotiated from TCP_Server_Info (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove write-only sec_kerberosu2u from TCP_Server_Info (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove write-only max_rw from TCP_Server_Info (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove unused overrideSecFlg from struct cifs_ses (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove the internal CIFS version number (Paulo Alcantara) [RHEL-315642]
+- smb: client: clean up cifs_buf_release() (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove commented-out Unix caps assignment (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove commented-out time conversion debug message (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove commented-out CIFSSMBWinSetPerms() call (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove commented-out QPathInfo debug message (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove commented-out LOCK_RSP declaration (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove commented-out write debug message (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove commented-out oplock assignment (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove commented-out cancel_*_requests() calls (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove commented-out i_flags assignment (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove commented-out ntlmv2_support definition (Paulo Alcantara) [RHEL-315642]
+- smb: client: log the selected security type on session setup failure (Paulo Alcantara) [RHEL-315642]
+- smb: client: avoid breaking the file lease when probing mfsymlinks (Paulo Alcantara) [RHEL-315642]
+- smb: client: set lease_granted before revalidating inode in cifs_nt_open() (Paulo Alcantara) [RHEL-315642]
+- smb: client: rename mfsymlink helpers to the smb2_ prefix (Paulo Alcantara) [RHEL-315642]
+- smb: client: drop the redundant name bounds in cifs_filldir() (Paulo Alcantara) [RHEL-315642]
+- smb: client: reject short or out-of-range FIND response parameters (Paulo Alcantara) [RHEL-315642] {CVE-2026-99381}
+- smb: client: reject FIND data areas that run past the received response (Paulo Alcantara) [RHEL-315642] {CVE-2026-99382}
+- smb: client: fix OOB read in the SMB_FIND_FILE_UNIX name scan (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix OOB read of the resume name sent in TRANS2_FIND_NEXT2 (Paulo Alcantara) [RHEL-315642] {CVE-2026-99384}
+- smb: client: fix OOB last_entry pointer from unbounded LastNameOffset (Paulo Alcantara) [RHEL-315642] {CVE-2026-99427}
+- smb: client: fix use-after-free infoleak via the readdir resume name (Paulo Alcantara) [RHEL-315642] {CVE-2026-99526}
+- smb: client: fix use-after-free in cifs_ses_add_channel() (Paulo Alcantara) [RHEL-315642] {CVE-2026-99525}
+- smb: client: fast fail sends if need to reconnect (Paulo Alcantara) [RHEL-315642]
+- cachefiles: Add a tracepoint to log insufficient space errors (Paulo Alcantara) [RHEL-315642]
+- netfs, cachefiles: Add a couple of traces for write failure (Paulo Alcantara) [RHEL-315642]
+- cachefiles: Clean up cachefiles_do_prepare_read() (Paulo Alcantara) [RHEL-315642]
+- netfs: Document the remote size member and its accessors (Paulo Alcantara) [RHEL-315642]
+- netfs: Set subrequest->source at alloc before trace emission (Paulo Alcantara) [RHEL-315642]
+- netfs: Add some functions to wrap the all-queued handling (Paulo Alcantara) [RHEL-315642]
+- netfs: Make deprecated PG_private_2 support opt-in (Paulo Alcantara) [RHEL-315642]
+- netfs: Add the cache object ID to netfs_read/write tracepoints (Paulo Alcantara) [RHEL-315642]
+- netfs: trace: Rejig a couple of the tracepoints (Paulo Alcantara) [RHEL-315642]
+- netfs: trace: Change the "clear" folio traces to "endwb" (Paulo Alcantara) [RHEL-315642]
+- netfs: Remove the writethrough code (Paulo Alcantara) [RHEL-315642]
+- netfs: Use uoff_t instead of unsigned long long and loff_t (Paulo Alcantara) [RHEL-315642]
+- cachefiles: Fix path of the "debug" module parameter in help paragraph (Paulo Alcantara) [RHEL-315642]
+- afs: free the super info after a grace period (Paulo Alcantara) [RHEL-315642]
+- smb: client: split cifsFileInfo bitfields to avoid shared-byte RMW races (Paulo Alcantara) [RHEL-315642] {CVE-2026-98681}
+- smb: client: require stable pages for signed connections (Paulo Alcantara) [RHEL-315642]
+- smb: client: distinguish real EOF from a stale remote_i_size on read (Paulo Alcantara) [RHEL-315642]
+- netfs: zero the tail of a short DIO/unbuffered read (Paulo Alcantara) [RHEL-315642]
+- smb: client: only require read lease for size-extending preallocate (Paulo Alcantara) [RHEL-315642]
+- netfs: zero gaps in read-gaps folio to avoid writing back stale data (Paulo Alcantara) [RHEL-315642] {CVE-2026-98843}
+- smb: client: only require read lease for size-extending zero range (Paulo Alcantara) [RHEL-315642]
+- smb: client: drain and invalidate before server-side copy/clone (Paulo Alcantara) [RHEL-315642] {CVE-2026-98682}
+- smb: client: flush dirty data before zeroing a range (Paulo Alcantara) [RHEL-315642] {CVE-2026-98683}
+- smb: client: drain outstanding I/O before truncating on O_TRUNC open (Paulo Alcantara) [RHEL-315642]
+- smb: client: flush and commit data before querying allocated ranges (Paulo Alcantara) [RHEL-315642] {CVE-2026-98684}
+- smb: client: discard post-EOF pagecache when extending a file via clone range (Paulo Alcantara) [RHEL-315642] {CVE-2026-98685}
+- smb: client: discard post-EOF pagecache when extending a file via copy range (Paulo Alcantara) [RHEL-315642]
+- smb: client: discard post-EOF pagecache when extending a file via zero range (Paulo Alcantara) [RHEL-315642] {CVE-2026-98686}
+- smb: client: clear post-EOF pagecache when extending a file via truncate (Paulo Alcantara) [RHEL-315642]
+- netfs: clear post-EOF pagecache when extending a file via write (Paulo Alcantara) [RHEL-315642] {CVE-2026-98844}
+- smb: client: use finish_no_open() for non-regular inodes (Paulo Alcantara) [RHEL-315642] {CVE-2026-98451}
+- smb: client: use GFP_KERNEL in get_targets() (Paulo Alcantara) [RHEL-315642]
+- smb: client: update POSIX extension specification references (Paulo Alcantara) [RHEL-315642]
+- smb: client: preserve create-context parsing errors (Paulo Alcantara) [RHEL-315642]
+- smb: client: close completed creates on compound wait errors (Paulo Alcantara) [RHEL-315642] {CVE-2026-98450}
+- smb: client: clean up failed cached directory opens (Paulo Alcantara) [RHEL-315642] {CVE-2026-98452}
+- smb: client: close handle after create-context parsing failure (Paulo Alcantara) [RHEL-315642] {CVE-2026-98453}
+- smb: client: validate POSIX create context length (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix create context out-of-bounds reads (Paulo Alcantara) [RHEL-315642] {CVE-2026-98454}
+- smb: client: delete compound mids on send failure before unlock (Paulo Alcantara) [RHEL-315642] {CVE-2026-98449}
+- cifs: Fix server use-after-free in cifs_chan_skip_or_disable() (Paulo Alcantara) [RHEL-315642] {CVE-2026-98261}
+- smb: client: fix reparse buffer bounds in cifs_query_reparse_point() (Paulo Alcantara) [RHEL-315642] {CVE-2026-98168}
+- smb: client: fix potential OOB read in smb3_enum_snapshots() (Paulo Alcantara) [RHEL-315642] {CVE-2026-98169}
+- smb: client: fix missing iov bounds check in parse_posix_sids() (Paulo Alcantara) [RHEL-315642] {CVE-2026-98405}
+- smb: client: fix OOB struct field reads in move_smb2_ea_to_cifs() (Paulo Alcantara) [RHEL-315642] {CVE-2026-98170}
+- smb: client: reject short Next offsets in parse_server_interfaces() (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix missing lower-bound check on DFS referral string offsets (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix server->total_read for compound encrypted PDUs (Paulo Alcantara) [RHEL-315642] {CVE-2026-98167}
+- smb: client: validate minimum PDU size before smb2_get_data_area_len() (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix next_buffer UAF and NextCommand bounds in compound PDUs (Paulo Alcantara) [RHEL-315642] {CVE-2026-98171}
+- netfs, afs: Fix symlink reading (Paulo Alcantara) [RHEL-315642]
+- netfs: Fix netfs_read_gaps() to use separate sink folios (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix use-after-free of iface in cifs_try_adding_channels() (Paulo Alcantara) [RHEL-315642] {CVE-2026-98173}
+- smb: client: fix fattr leaking on wsl_to_fattr() failure (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix unaligned access in WSL reparse point parser (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix smbd_connection leak on cifs_get_tcp_session() error (Paulo Alcantara) [RHEL-315642] {CVE-2026-98172}
+- smb: client: fix rlist race and missing initialization (Paulo Alcantara) [RHEL-315642] {CVE-2026-98174}
+- smb: client: cancel reconnect work in clean_demultiplex_info() (Paulo Alcantara) [RHEL-315642] {CVE-2026-98175}
+- smb/client: send lease break ACKs thru correct session for multiuser mounts (Paulo Alcantara) [RHEL-315642]
+- smb: client: validate absolute native symlink targets before NT fixups (Paulo Alcantara) [RHEL-315642] {CVE-2026-98318}
+- smb: client: fix one-byte OOB read in smb2_parse_native_symlink() (Paulo Alcantara) [RHEL-315642] {CVE-2026-97560}
+- smb: client: fail DACL rewrite when the new DACL exceeds 64K (Paulo Alcantara) [RHEL-315642] {CVE-2026-97559}
+- smb: client: fix heap overflow in DACL owner/group rewrite (Paulo Alcantara) [RHEL-315642] {CVE-2026-97555}
+- smb: client: fix file type corruption in cifs_reparse_point_to_fattr() (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix file type corruption in posix_reparse_to_fattr() (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix file type corruption in wsl_to_fattr() (Paulo Alcantara) [RHEL-315642]
+- smb: client: avoid using uninitialized SIDs in cifs_posix_to_fattr() (Paulo Alcantara) [RHEL-315642] {CVE-2026-97554}
+- smb: client: fix WSL reparse point uid/gid override (Paulo Alcantara) [RHEL-315642]
+- smb: client: honor forceuid/forcegid when mapping SIDs to uid/gid (Paulo Alcantara) [RHEL-315642] {CVE-2026-97561}
+- smb: client: fix uid/gid override in getattr with posix extensions (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix cifsFileInfo reference leak in deferred close (Paulo Alcantara) [RHEL-315642] {CVE-2026-97558}
+- smb: client: avoid leaking refcount when cifs_sb_tlink() fails (Paulo Alcantara) [RHEL-315642] {CVE-2026-97556}
+- smb: client: avoid leaking refcount in cifs_queue_oplock_break() (Paulo Alcantara) [RHEL-315642] {CVE-2026-97557}
+- treewide: refresh kmalloc_obj() conversions [cifs] (Paulo Alcantara) [RHEL-315642]
+- smb: client: fill cache fields after populating cache in copy_ref_data() (Paulo Alcantara) [RHEL-315642]
+- smb: client: pin DFS superblock in iterator callback (Paulo Alcantara) [RHEL-315642] {CVE-2026-97562}
+- smb: client: reject userspace cifs.idmap descriptions (Paulo Alcantara) [RHEL-315642] {CVE-2026-97564}
+- smb: client: reject out-of-bounds DataOffset in CIFSSMBRead() (Paulo Alcantara) [RHEL-315642] {CVE-2026-97563}
+- smb: client: reject short READ responses in CIFSSMBRead() (Paulo Alcantara) [RHEL-315642] {CVE-2026-97565}
+- afs: Clear stale peer app data after address list changes (Paulo Alcantara) [RHEL-315642] {CVE-2026-97583}
+- afs: Fix incorrect free in candidate cleanup in afs_lookup_server() (Paulo Alcantara) [RHEL-315642] {CVE-2026-97584}
+- afs: Fix double-unmap of directory block (Paulo Alcantara) [RHEL-315642] {CVE-2026-97585}
+- afs: Fix missing kunmap in afs_dir_search_bucket() (Paulo Alcantara) [RHEL-315642] {CVE-2026-97586}
+- smb: client: reject SetEA requests that do not fit the request buffer (Paulo Alcantara) [RHEL-315642] {CVE-2026-99109}
+- smb: client: fix data corruption with concurrent writes and O_TRUNC (Paulo Alcantara) [RHEL-315642] {CVE-2026-99111}
+- cachefiles: Fix potential UAF/KASAN warning (Paulo Alcantara) [RHEL-315642] {CVE-2026-98117}
+- netfs: Fix read progress reporting (Paulo Alcantara) [RHEL-315642]
+- netfs: Mark folios with COPY_TO_CACHE whilst issuing subreqs (Paulo Alcantara) [RHEL-315642]
+- netfs: Fix readahead synchronisation issues by loading all folios upfront (Paulo Alcantara) [RHEL-315642] {CVE-2026-98118}
+- netfs: break unbuffered write when netfs_alloc_subrequest() fails (Paulo Alcantara) [RHEL-315642] {CVE-2026-98119}
+- netfs: Fix subreq ref leak (Paulo Alcantara) [RHEL-315642] {CVE-2026-98120}
+- netfs: Fix i_size update for partial transfer (Paulo Alcantara) [RHEL-315642]
+- netfs: Fix error vs transferred passed to ->ki_complete() (Paulo Alcantara) [RHEL-315642]
+- netfs: Fix unbuffered/DIO write partial transfer error return (Paulo Alcantara) [RHEL-315642]
+- netfs: Fix uninitialized return value in netfs_unbuffered_write() (Paulo Alcantara) [RHEL-315642] {CVE-2026-97610}
+- cifs: don't update i_size in cifs_do_truncate without a cached handle (Paulo Alcantara) [RHEL-315642] {CVE-2026-99137}
+- smb: client: fix heap overflow in cifs_do_set_acl() (Paulo Alcantara) [RHEL-315642] {CVE-2026-99110}
+- smb: client: transport: Fix debug printing in __release_mid() (Paulo Alcantara) [RHEL-315642]
+- smb/client: invalidate fscache for fallocate range operations (Paulo Alcantara) [RHEL-315642] {CVE-2026-98124}
+- smb/client: fix stale page cache in insert/collapse range (Paulo Alcantara) [RHEL-315642] {CVE-2026-98125}
+- smb/client: fix integer truncation in collapse range (Paulo Alcantara) [RHEL-315642]
+- smb/client: fix data corruption in emulated insert range (Paulo Alcantara) [RHEL-315642]
+- smb/client: mark file sparse before emulating insert range (Paulo Alcantara) [RHEL-315642]
+- smb/client: validate new EOF for zero range (Paulo Alcantara) [RHEL-315642] {CVE-2026-98126}
+- smb/client: validate new EOF for insert range (Paulo Alcantara) [RHEL-315642] {CVE-2026-98127}
+- cifs: add revalidation on FSCTL failure in smb2_duplicate_extents() (Paulo Alcantara) [RHEL-315642]
+- cifs: fix loff_t underflow in cifs_remap_file_range() when len == 0 (Paulo Alcantara) [RHEL-315642] {CVE-2026-89640}
+- cifs: call pagecache_isize_extended() in cifs_setsize() when extending (Paulo Alcantara) [RHEL-315642] {CVE-2026-89642}
+- smb: client: fix copy-paste error in WSL EA length accounting for $LXDEV (Paulo Alcantara) [RHEL-315642]
+- smb: client: remove redundant NULL check before kfree() (Paulo Alcantara) [RHEL-315642]
+- smb: client: restore the data_offset bound in is_valid_oplock_break() (Paulo Alcantara) [RHEL-315642] {CVE-2026-89630}
+- cifs: clear tcon after cifsFileInfo_put() in cifs_file_set_size() (Paulo Alcantara) [RHEL-315642] {CVE-2026-89641}
+- smb: client: Avoid leaking sensitive data to the heap in connect.c (Paulo Alcantara) [RHEL-315642]
+- smb: client: Clear sensitive stack data in smb1encrypt.c (Paulo Alcantara) [RHEL-315642]
+- smb: client: Clear sensitive stack data in cifsencrypt.c (Paulo Alcantara) [RHEL-315642]
+- smb: client: Clear sensitive stack and heap data in smb2ops.c (Paulo Alcantara) [RHEL-315642]
+- smb: client: Clear sensitive stack data in smb2transport.c (Paulo Alcantara) [RHEL-315642]
+- Revert "cifs: remove all cifs files before kill super" (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix use-before-check of ReparseDataLength in reparse_buf_ptr() (Paulo Alcantara) [RHEL-315642] {CVE-2026-89632}
+- smb: client: fix ALIGN() overflow in symlink_data() error context loop (Paulo Alcantara) [RHEL-315642] {CVE-2026-89634}
+- smb: client: simplify __build_path_from_dentry_optional_prefix() (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix UAF and buffer leak in cifs_check_trans2() for malformed secondary T2 (Paulo Alcantara) [RHEL-315642] {CVE-2026-89637}
+- smb: client: fix OOB read/write from unvalidated DataOffset in coalesce_t2() (Paulo Alcantara) [RHEL-315642] {CVE-2026-89633}
+- smb/client: decode reparse metadata using its payload type (Paulo Alcantara) [RHEL-315642]
+- smb/client: preserve open info type across compound queries (Paulo Alcantara) [RHEL-315642]
+- smb/client: mark missing nlink values as unknown (Paulo Alcantara) [RHEL-315642]
+- cifs: fix clearing stats for fastest execution of each smb2 command (Paulo Alcantara) [RHEL-315642]
+- smb/client: fix nlink of an overwritten open file (Paulo Alcantara) [RHEL-315642]
+- cifs: remove dead size-update blocks in cifs_setattr_unix/nounix (Paulo Alcantara) [RHEL-315642]
+- cifs: remove redundant size-update block in cifs_remap_file_range() (Paulo Alcantara) [RHEL-315642]
+- cifs: add cifs_resize_file_locked() to guard fscache_resize_cookie() under i_rwsem (Paulo Alcantara) [RHEL-315642]
+- cifs: use cifs_invalidate_cache() in cifs_do_truncate() for O_TRUNC (Paulo Alcantara) [RHEL-315642] {CVE-2026-89639}
+- smb: client: clear ce->tgthint in free_tgts() (Paulo Alcantara) [RHEL-315642] {CVE-2026-89636}
+- smb: client: harden DFS cache against invalid target hints (Paulo Alcantara) [RHEL-315642] {CVE-2026-93210}
+- smb: client: set replay flag on the read send-error retry path (Paulo Alcantara) [RHEL-315642]
+- smb: client: fix request buffer leak in smb2_new_read_req() (Paulo Alcantara) [RHEL-315642] {CVE-2026-90125}
+- smb: smbdirect: release pending child sockets outside the handler lock (Paulo Alcantara) [RHEL-315642] {CVE-2026-90171}
+- smb: smbdirect: avoid recursive listen.lock during cleanup (Paulo Alcantara) [RHEL-315642]
+- smb: smbdirect: destroy QP before mem pools on accept failure (Paulo Alcantara) [RHEL-315642] {CVE-2026-90172}
+- smb: smbdirect: free completion queues with ib_free_cq() (Paulo Alcantara) [RHEL-315642] {CVE-2026-90173}
+- crypto: krb5 - use kfree_sensitive() for derived key buffers (Paulo Alcantara) [RHEL-315642] {CVE-2026-80924}
+- cachefiles,netfs: sunset ondemand mode (Paulo Alcantara) [RHEL-315642]
+- smb: compress: reject Pattern_V1 when not negotiated (Paulo Alcantara) [RHEL-315642]
+- afs: Fix UAF when sending a message (Paulo Alcantara) [RHEL-315642] {CVE-2026-74506}
+- afs: Fix afs_fs_fetch_data() to subtract transferred from len (Paulo Alcantara) [RHEL-315642]
+- afs: Fix afs_fs_fetch_data() to set call->async (Paulo Alcantara) [RHEL-315642]
+- afs: Fix afs_edit_dir_remove() to get, not find, block 0 (Paulo Alcantara) [RHEL-315642] {CVE-2026-68168}
+- rxrpc: fix io_thread race in rxrpc_wake_up_io_thread() (Paulo Alcantara) [RHEL-315642] {CVE-2026-68334}
+- smb/client: Use EXPORT_SYMBOL_IF_KUNIT() to export symbols in SMB2 (Paulo Alcantara) [RHEL-315642]
+- smb/client: Use EXPORT_SYMBOL_IF_KUNIT() to export symbols (Paulo Alcantara) [RHEL-315642]
+- cachefiles: Fix file burial to take lock when unsetting S_KERNEL_FILE (Paulo Alcantara) [RHEL-315642]
+- afs: Fix unchecked-length string display in debug statement (Paulo Alcantara) [RHEL-315642]
+- afs: Fix the volume AFS_VOLUME_RM_TREE is set on (Paulo Alcantara) [RHEL-315642] {CVE-2026-72371}
+- afs: Fix premature cell exposure through /afs (Paulo Alcantara) [RHEL-315642]
+- afs: Fix lack of locking around modifications of net->cells_dyn_ino (Paulo Alcantara) [RHEL-315642] {CVE-2026-72372}
+- afs: Fix vllist leak (Paulo Alcantara) [RHEL-315642] {CVE-2026-80877}
+- afs: Fix leak of ungot volume (Paulo Alcantara) [RHEL-315642] {CVE-2026-80878}
+- afs: Fix missing NULL pointer check in afs_break_some_callbacks() (Paulo Alcantara) [RHEL-315642] {CVE-2026-72373}
+- afs: Fix callback service message parsers to pass through -EAGAIN (Paulo Alcantara) [RHEL-315642] {CVE-2026-72374}
+- afs: Fix reinitialisation of the inode, in particular ->lock_work (Paulo Alcantara) [RHEL-315642] {CVE-2026-72375}
+- afs: Fix misplaced inc of net->cells_outstanding (Paulo Alcantara) [RHEL-315642] {CVE-2026-72376}
+- afs: check for duplicate servers in VL server list (Paulo Alcantara) [RHEL-315642]
+- afs: Remove erroneous seq |= 1 in volume lookup loop (Paulo Alcantara) [RHEL-315642]
+- afs: use kvfree() to free memory allocated by kvcalloc() (Paulo Alcantara) [RHEL-315642]
+- afs: Fix directory inode initialisation order (Paulo Alcantara) [RHEL-315642]
+- afs: Remove setting of AS_RELEASE_ALWAYS for symlinks and mountpoints (Paulo Alcantara) [RHEL-315642] {CVE-2026-72377}
+- afs: Fix double netfs initialisation in afs_root_iget() (Paulo Alcantara) [RHEL-315642]
+- afs: fix NULL pointer dereference in afs_get_tree() (Paulo Alcantara) [RHEL-315642] {CVE-2026-74426}
+- afs: Fix error code in afs_extract_vl_addrs() (Paulo Alcantara) [RHEL-315642] {CVE-2026-72378}
+- afs: handle CB.InitCallBackState3 requests without a server record (Paulo Alcantara) [RHEL-315642] {CVE-2026-74425}
+- ksmbd: doc: update feature support status for durable handles and compression (Paulo Alcantara) [RHEL-315642]
+- rxrpc: Fix rxrpc_rotate_tx_rotate() to check there's something to rotate (Paulo Alcantara) [RHEL-315642]
+- rxrpc: Fix leak of released call in recvmsg(MSG_PEEK) (Paulo Alcantara) [RHEL-315642] {CVE-2026-74432}
+- rxrpc: Fix socket notification race (Paulo Alcantara) [RHEL-315642]
+- rxrpc: Fix potential infinite loop in rxrpc_recvmsg() (Paulo Alcantara) [RHEL-315642] {CVE-2026-74431}
+- rxrpc: Fix oob challenge leak in cleanup after notification failure (Paulo Alcantara) [RHEL-315642]
+- rxrpc: Fix the reception of a reply packet before data transmission (Paulo Alcantara) [RHEL-315642] {CVE-2026-74429}
+- afs: Fix uncancelled rxrpc OOB message handler (Paulo Alcantara) [RHEL-315642] {CVE-2026-80885}
+- afs: Fix further netns teardown to cancel the preallocation charger (Paulo Alcantara) [RHEL-315642]
+- rxrpc: Fix double unlock in rxrpc_recvmsg() (Paulo Alcantara) [RHEL-315642] {CVE-2026-74428}
+- rxrpc: Fix leak of connection from OOB challenge (Paulo Alcantara) [RHEL-315642]
+- rxrpc: Fix ACKALL packet handling (Paulo Alcantara) [RHEL-315642] {CVE-2026-74430}
+- rxrpc: serialize kernel accept preallocation with socket teardown (Paulo Alcantara) [RHEL-315642] {CVE-2026-74436}
+- afs: Fix netns teardown to cancel the preallocation charger (Paulo Alcantara) [RHEL-315642] {CVE-2026-74427}
+- rxrpc: Fix UAF in rxgk_issue_challenge() (Paulo Alcantara) [RHEL-315642] {CVE-2026-74433}
+- rxrpc: Don't move a peeked OOB message onto the pending queue (Paulo Alcantara) [RHEL-315642] {CVE-2026-74434}
+- net/rxrpc: Reimplement DES-PCBC using DES library (Paulo Alcantara) [RHEL-315642]
+- net/rxrpc: Use local FCrypt-PCBC implementation (Paulo Alcantara) [RHEL-315642]
+- net/rxrpc: Add local FCrypt-PCBC implementation (Paulo Alcantara) [RHEL-315642]
+- afs: Fix the locking used by afs_get_link() (Paulo Alcantara) [RHEL-315642] {CVE-2026-64057}
+- rxrpc: Fix error handling in rxgk_extract_token() (Paulo Alcantara) [RHEL-315642] {CVE-2026-46010}
+- rxrpc: Fix re-decryption of RESPONSE packets (Paulo Alcantara) [RHEL-315642] {CVE-2026-45988}
+- rxrpc: Fix missing validation of ticket length in non-XDR key preparsing (Paulo Alcantara) [RHEL-315642] {CVE-2026-31696}
+- lib/scatterlist: fix temp buffer in extract_user_to_sg() (Paulo Alcantara) [RHEL-315642]
+- lib/scatterlist: fix length calculations in extract_kvec_to_sg (Paulo Alcantara) [RHEL-315642] {CVE-2026-46289}
+- rxrpc: proc: size address buffers for %%pISpc output (Paulo Alcantara) [RHEL-315642] {CVE-2026-31630}
+- rxrpc: Fix key/keyring checks in setsockopt(RXRPC_SECURITY_KEY/KEYRING) (Paulo Alcantara) [RHEL-315642]
+- rxrpc: fix reference count leak in rxrpc_server_keyring() (Paulo Alcantara) [RHEL-315642] {CVE-2026-31634}
+- rxrpc: reject undecryptable rxkad response tickets (Paulo Alcantara) [RHEL-315642] {CVE-2026-31637}
+- rxrpc: Only put the call ref if one was acquired (Paulo Alcantara) [RHEL-315642] {CVE-2026-31638}
+- rxrpc: Fix to request an ack if window is limited (Paulo Alcantara) [RHEL-315642]
+- rxrpc: Fix key reference count leak from call->key (Paulo Alcantara) [RHEL-315642] {CVE-2026-31639}
+- rxrpc: Fix rack timer warning to report unexpected mode (Paulo Alcantara) [RHEL-315642]
+- rxrpc: Fix use of wrong skb when comparing queued RESP challenge serial (Paulo Alcantara) [RHEL-315642] {CVE-2026-31640}
+- rxrpc: Fix call removal to use RCU safe deletion (Paulo Alcantara) [RHEL-315642] {CVE-2026-31642}
+- rxrpc: Fix anonymous key handling (Paulo Alcantara) [RHEL-315642]
+- rxrpc: Fix key parsing memleak (Paulo Alcantara) [RHEL-315642] {CVE-2026-31643}
+- rxrpc: Fix key quota calculation for multitoken keys (Paulo Alcantara) [RHEL-315642]
+- rxrpc, afs: Fix missing error pointer check after rxrpc_kernel_lookup_peer() (Paulo Alcantara) [RHEL-315642] {CVE-2026-43463}
+- rxrpc: Fix data-race warning and potential load/store tearing (Paulo Alcantara) [RHEL-315642] {CVE-2026-23118}
+- afs: Add support for RENAME_NOREPLACE and RENAME_EXCHANGE (Paulo Alcantara) [RHEL-315642]
+- Documentation: rxrpc: Demote three sections (Paulo Alcantara) [RHEL-315642]
+- cpufreq: CPPC: Set CPPC Enable register in cpu_init() (CKI Backport Bot) [RHEL-304426]
+- kbuild/btf: Remove broken module relinking exclusion (Marko Kostić) [RHEL-309382]
+- libceph: Avoid using invalid osd indices from primary_temp (CKI Backport Bot) [RHEL-295159] {CVE-2026-80558}
+- libceph: fix multiple unsafe decodes in decode_locker() (CKI Backport Bot) [RHEL-295136] {CVE-2026-80561}
+- libceph: Fix slab-out-of-bounds access in auth message processing (CKI Backport Bot) [RHEL-302647] {CVE-2026-46119}
+- libceph: Fix potential null-ptr-deref in decode_choose_args() (CKI Backport Bot) [RHEL-302640] {CVE-2026-52957}
+- libceph: Fix potential out-of-bounds access in __ceph_x_decrypt() (CKI Backport Bot) [RHEL-302570] {CVE-2026-52956}
+- libceph: prevent potential out-of-bounds writes in handle_auth_session_key() (CKI Backport Bot) [RHEL-300023] {CVE-2025-68284}
+- ceph: force a cap message when a deferred revoke can't be acked immediately (Alex Markuze) [RHEL-299995]
+- dpll: zl3073x: notify sibling pin when shared output config changes (Anirudh Virdi) [RHEL-266727]
+- dpll: zl3073x: make embedded sync follow the output carrier frequency (Anirudh Virdi) [RHEL-266727]
+- dpll: zl3073x: reject output frequencies with too small divisor (Anirudh Virdi) [RHEL-266727]
+- dpll: zl3073x: reject inexact frequencies for N-divided outputs (Anirudh Virdi) [RHEL-266727]
+- dpll: zl3073x: do not offer 0 Hz as a supported pin frequency (Anirudh Virdi) [RHEL-266727]
+- netlink: specs: dpll: drop the reference to DPLL_MODE_DETACHED (Anirudh Virdi) [RHEL-266727]
+- netlink: specs: dpll: declare pad in the nests which carry 64-bit values (Anirudh Virdi) [RHEL-266727]
+- dpll: do not truncate the requested pin frequency before checking it (Anirudh Virdi) [RHEL-266727]
+- netlink: specs: dpll: pin-get has no dump filter (Anirudh Virdi) [RHEL-266727]
+- netlink: specs: dpll: drop the pin-set attributes nothing implements (Anirudh Virdi) [RHEL-266727]
+- netlink: specs: dpll: add clock-quality-level to the device-get reply (Anirudh Virdi) [RHEL-266727]
+- dpll: use exact lookup for reference sync pin id (Anirudh Virdi) [RHEL-266727]
+- dpll: reject a reference sync pin which is not on the pin's dpll (Anirudh Virdi) [RHEL-266727]
+- dpll: zl3073x: add PTP clock support (Anirudh Virdi) [RHEL-266727]
+- dpll: zl3073x: add channel ToD, phase step and TIE operations (Anirudh Virdi) [RHEL-266727]
+- dpll: zl3073x: scale poll interval proportionally to timeout (Anirudh Virdi) [RHEL-266727]
+- dpll: fix NULL deref in dpll_device_ops() during teardown race (Anirudh Virdi) [RHEL-266727]
+- dpll: use pin owner's dpll ref for pin-level attribute setting (Anirudh Virdi) [RHEL-266727]
+- dpll: zl3073x: update all DPLL channels on ref_sync_set (Anirudh Virdi) [RHEL-266727]
+- dpll: zl3073x: recognize the ZL30643 chip ID (0x0E3B) (Anirudh Virdi) [RHEL-266727]
+- dpll: zl3073x: remove conditional return with no effect (Anirudh Virdi) [RHEL-266727]
+- dpll: use pin owner's dpll ref for pin-level attribute reporting (Anirudh Virdi) [RHEL-266727]
+- scsi: storvsc: Support manual scans for all Hyper-V targets (Vitaly Kuznetsov) [RHEL-237958]
+- ceph: only d_add() negative dentries when they are unhashed (CKI Backport Bot) [RHEL-227173] {CVE-2026-46052}
+Resolves: RHEL-227173, RHEL-237958, RHEL-266727, RHEL-295136, RHEL-295159, RHEL-299995, RHEL-300023, RHEL-302570, RHEL-302640, RHEL-302647, RHEL-304426, RHEL-309382, RHEL-315642, RHEL-316099, RHEL-72671
+
 * Mon Nov 30 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-290.el10]
 - erofs: skip sufficiently large global buffers when resizing (CKI Backport Bot) [RHEL-315404] {CVE-2026-89602}
 - dpll: notify about a reference sync pair only if it was added (CKI Backport Bot) [RHEL-301945]
